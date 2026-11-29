@@ -68,7 +68,7 @@ Babylon.js 3D 장면에 건물·공간 검색과 상세 정보를 연결했습�
 
 `Python` `LangChain / LangGraph` `Ollama / Qwen` `Scoped Memory`
 
-[▶ 실제 CMD 데모](https://youtu.be/6JLd9IuQius) · [코드 보기 ↗](https://github.com/kenitoa/AI-Librarian-Agent) · [실모델 검증 기록 ↗](https://github.com/kenitoa/AI-Librarian-Agent/blob/main/evidence/live-final.json)
+[▶ 실제 CMD 데모](https://youtu.be/6JLd9IuQius) · [코드 보기 ↗](https://github.com/kenitoa/AI-Librarian-Agent) · [실모델 검증 코드 ↗](https://github.com/kenitoa/AI-Librarian-Agent/blob/main/validate_live.py)
 
 <details>
 <summary>데이터·메모리·검증 범위 펼치기</summary>
@@ -94,12 +94,12 @@ C#으로 만든 Windows 리듬게임입니다. 다양한 키 구성과 노트 �
 
 `C#` `.NET 9` `Windows Forms` `Rhythm Game`
 
-[코드 보기 ↗](https://github.com/kenitoa/MuWorld) · [품질 검증 기록 ↗](https://github.com/kenitoa/MuWorld/blob/main/front%20interface/docs/quality-validation.md)
+[코드 보기 ↗](https://github.com/kenitoa/MuWorld) · [이전 버전 품질 검증 기록 ↗](https://github.com/kenitoa/MuWorld/blob/version-2/front%20interface/docs/quality-validation.md)
 
 <details>
 <summary>실제 곡 선택 화면과 확인 범위 펼치기</summary>
 
-![MuWorld 저장소에 공개된 실제 네온 계열 곡 선택 UI.](https://raw.githubusercontent.com/kenitoa/MuWorld/main/media/image.png)
+![MuWorld 이전 버전에 공개된 실제 네온 계열 곡 선택 UI.](https://raw.githubusercontent.com/kenitoa/MuWorld/version-2/media/image.png)
 
 공개 소스·화면·품질 문서를 바탕으로 소개합니다. 자동 검사와 실제 청감·사람 플레이·모든 코덱 및 기기에서의 확인은 서로 다른 검증입니다.
 
@@ -146,7 +146,7 @@ JavaFX로 만든 카페·음악·메모 작업공간입니다. 리치 텍스트 
 
 ### Beyond the Showcase
 
-- **[warsachive](https://github.com/kenitoa/warsachive)** — 역사 자료를 검색·연표·주제로 탐색하는 웹·모바일 아카이브. 주장별 출처와 콘텐츠 검수 흐름을 함께 다룹니다.
+- **[War-Achive](https://github.com/kenitoa/War-Achive)** — 역사 자료를 검색·연표·주제로 탐색하는 웹·모바일 아카이브. 주장별 출처와 콘텐츠 검수 흐름을 함께 다룹니다.
 - **[Project-virtual-AI](https://github.com/kenitoa/Project-virtual-AI)** — 협업 중인 가상 AI 캐릭터 제어 기반. 공개 `main`의 비동기 대기열·취소·늦은 응답 차단·제한된 대화 기록을 중심으로 소개합니다. 음성·아바타·방송 통합은 공개 문서의 후속 범위입니다.
 
 ---
@@ -162,7 +162,7 @@ Local AI의 실행 로그와 Project-virtual-AI의 요청·취소 흐름처럼, 
 CozyNote와 Automade에서 저장·복원·실패 상태를 작업 흐름에 포함합니다. 작성한 내용과 다시 돌아오는 경험을 함께 다룹니다.
 
 **03 / 근거와 확인 범위를 남깁니다.**
-AI Librarian의 도구 결과, 3D Campus의 공간 자료, warsachive의 출처를 구분합니다. 구현·검증 기록·추가 확인이 필요한 영역을 각각 설명합니다.
+AI Librarian의 도구 결과, 3D Campus의 공간 자료, War-Achive의 출처를 구분합니다. 구현·검증 기록·추가 확인이 필요한 영역을 각각 설명합니다.
 
 ---
 
@@ -174,7 +174,7 @@ AI Librarian의 도구 결과, 3D Campus의 공간 자료, warsachive의 출처�
 | :--- | :--- |
 | **AI & Language** | **Python · LangChain · LangGraph · Ollama** — AI Librarian의 도구 호출·문맥·검증, 한국어 질문 변환 도구의 규칙 처리 |
 | **Windows & Desktop** | **C# · ASP.NET · WPF · WebView2 · JavaFX** — Local AI의 실행 계층, MuWorld의 리듬게임, CozyNote의 작업공간 |
-| **Web & Creation** | **TypeScript · React · Vite · Next.js · Node.js** — Automade의 시각 편집·패키지 생성, warsachive의 자료 탐색 |
+| **Web & Creation** | **TypeScript · React · Vite · Next.js · Node.js** — Automade의 시각 편집·패키지 생성, War-Achive의 자료 탐색 |
 | **Space & Data** | **Babylon.js · SQLite · SQL · PowerShell** — 캠퍼스 3D, 로컬 데이터 저장, 언어 규칙과 문서 기반 폴더 생성 |
 
 <details>
@@ -220,7 +220,7 @@ AI Librarian의 도구 결과, 3D Campus의 공간 자료, warsachive의 출처�
 
 - [-3D- / 3D Campus](https://github.com/kenitoa/-3D-) — 캠퍼스 공간과 자료를 탐색하는 Babylon.js 인터페이스.
 - [MuWorld](https://github.com/kenitoa/MuWorld) — 음악 분석·채보·플레이·편집을 연결한 Windows 리듬게임.
-- [warsachive](https://github.com/kenitoa/warsachive) — 출처와 검수 흐름을 포함한 역사 자료 웹·모바일 아카이브.
+- [War-Achive](https://github.com/kenitoa/War-Achive) — 출처와 검수 흐름을 포함한 역사 자료 웹·모바일 아카이브.
 
 </details>
 
@@ -229,7 +229,6 @@ AI Librarian의 도구 결과, 3D Campus의 공간 자료, warsachive의 출처�
 
 - [mini-project](https://github.com/kenitoa/mini-project) — 알고리즘 문서와 Python 학습 실험. 완성 서비스와 구분한 학습 아카이브입니다.
 - [-](https://github.com/kenitoa/-) — **[hhs120121-gif/-](https://github.com/hhs120121-gif/-)의 포크.** 구체적인 본인 기여 범위를 확인하기 전에는 독자 대표작으로 소개하지 않습니다.
-- [War-Achive](https://github.com/kenitoa/War-Achive) — 설명은 있으나 2026-10-16 확인 당시 공개 파일 목록이 비어 있는 저장소입니다. `warsachive`와 별개로 구분합니다.
 - [kenitoa](https://github.com/kenitoa/kenitoa) — 이 프로필과 공개 프로젝트 메타데이터 유지관리.
 
 </details>
