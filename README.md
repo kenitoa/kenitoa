@@ -1,274 +1,1072 @@
-<!-- KENITOA / NEON ATLAS. Motion panels are illustrations; project evidence is linked below. -->
+<a href="https://kenitoa.github.io/kenitoa/">
+  <picture>
+    <source media="(max-width: 620px)" srcset="docs/media/profile-mobile.svg">
+    <img src="docs/media/profile.svg" width="1200" alt="Kenitoa’s Workstation. 캠퍼스 지도가 켜진 레트로 컴퓨터와 주황색 디스켓. 3D 작업실 열기">
+  </picture>
+</a>
 
-![KENITOA — NEON ATLAS. 시안·보라·핑크 파형이 움직이는 타이틀.](https://capsule-render.vercel.app/api?type=waving&color=0:06B6D4,50:7C3AED,100:EC4899&height=300&section=header&text=KENITOA&fontSize=110&fontColor=FFFFFF&animation=fadeIn&fontAlignY=40&desc=NEON%20ATLAS&descSize=36&descAlignY=65)
+# 김동민의 작업실
 
-<p align="center">
-  <strong>AI를 도구로 연결하고, 아이디어를 사용할 수 있는 경험으로 만듭니다.</strong><br>
-  로컬 AI 에이전트, 데스크톱 도구, 웹 3D와 게임을 개발합니다.
-</p>
+로컬 AI와 데스크톱 도구, 웹 3D와 게임을 만드는 <strong>김동민(kenitoa)</strong>입니다. 책을 찾는 질문이 도구 호출로 이어지고, 캠퍼스의 건물을 누르면 공간 정보가 열리는 인터페이스를 만듭니다.
 
-<div align="center">
-
-![Local AI Systems · Tools for Everyday Work · Interactive Worlds 순서로 나타나는 소개.](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=27&duration=2600&pause=1400&color=C4B5FD&background=0B1020&center=true&vCenter=true&width=540&height=55&lines=Local+AI+Systems;Tools+for+Everyday+Work;Interactive+Worlds&repeat=true)
-
-</div>
-
-<p align="center"><strong>LOCAL AI &nbsp; / &nbsp; DESKTOP TOOLS &nbsp; / &nbsp; WEB 3D &nbsp; / &nbsp; GAMES</strong></p>
-
-[대표작](#selected-work) · [추가 프로젝트](#more-projects) · [개발 방식](#how-i-build) · [기술](#tools-in-practice) · [전체 프로젝트](#project-archive) · [개발 기록](https://kiseno3231.tistory.com/)
-
----
-
-## Selected Work
-
-**공간을 탐색하고, 정보를 연결하고, 음악을 플레이합니다.**
-
-### 01 / 3D Campus
-
-[![3D CAMPUS — 건물과 공간을 연결하는 탐색 경험을 표현한 움직이는 파형. 실제 화면은 아래에서 펼쳐 볼 수 있습니다.](https://capsule-render.vercel.app/api?type=waving&color=0:0891B2,50:6D28D9,100:7C3AED&height=190&section=header&text=3D%20CAMPUS&fontSize=64&fontColor=FFFFFF&animation=fadeIn&fontAlignY=42)](https://github.com/kenitoa/-3D-)
-
-**공간을 둘러보며 정보를 찾는 캠퍼스 인터페이스.**
-
-Babylon.js 3D 장면에 건물·공간 검색과 상세 정보를 연결했습니다. 지도에서 살펴보는 경험과 자료를 검토하고 공개하는 흐름을 함께 설계합니다.
-
-- **사용 흐름** — 캠퍼스 탐색 → 건물·공간 검색 → 상세 정보와 출처 확인.
-- **설계 포인트** — 3D·2D·문자 탐색과 정보 패널을 연결하고, 자료의 승인·공개 상태를 구분합니다.
-
-`TypeScript` `Babylon.js` `Node.js` `SQLite / libSQL`
-
-[코드 보기 ↗](https://github.com/kenitoa/-3D-) · [구현·검증 기록 ↗](https://github.com/kenitoa/-3D-/blob/main/docs/validation.md)
+**[3D 작업실 입장 ↗](https://kenitoa.github.io/kenitoa/)** · [전체 저장소](https://github.com/kenitoa?tab=repositories&type=public) · [개발 기록](https://kiseno3231.tistory.com/)
 
 <details>
-<summary>실제 캠퍼스 화면과 확인 범위 펼치기</summary>
+<summary><strong>GitHub에서 바로 디스켓을 3D로 돌려보기</strong></summary>
 
-![공개 QA 기록의 실제 3D 캠퍼스와 탐색 패널 화면.](https://raw.githubusercontent.com/kenitoa/-3D-/main/evidence/screenshots/refinement-live-desktop.png)
+드래그해서 셔터와 뒷면의 허브를 살펴보세요. [디스켓 모델만 크게 열기](assets/project-disk.stl)
 
-[모바일 QA 화면 보기](https://raw.githubusercontent.com/kenitoa/-3D-/main/evidence/screenshots/refinement-live-mobile.png)
-
-공개 소스와 QA 기록에 근거한 소개입니다. 정밀 측량 모델, 학교 전체 API 연동, 현장 접근성·실기기 XR 검증은 별도의 확인 범위입니다.
+<!-- model:start -->
+```stl
+solid kenitoa_project_disk
+  facet normal 0 1 0
+    outer loop
+      vertex -0.095 0.094 0.245
+      vertex 0.095 0.094 0.245
+      vertex 0.095 0.094 0.115
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.095 0.094 0.245
+      vertex 0.095 0.094 0.115
+      vertex -0.095 0.094 0.115
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -0.095 0.094 0.115
+      vertex 0.095 0.094 0.115
+      vertex 0.095 0.072 0.115
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -0.095 0.094 0.115
+      vertex 0.095 0.072 0.115
+      vertex -0.095 0.072 0.115
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0.095 0.094 0.115
+      vertex 0.095 0.094 0.245
+      vertex 0.095 0.072 0.245
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0.095 0.094 0.115
+      vertex 0.095 0.072 0.245
+      vertex 0.095 0.072 0.115
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0.095 0.094 0.245
+      vertex -0.095 0.094 0.245
+      vertex -0.095 0.072 0.245
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0.095 0.094 0.245
+      vertex -0.095 0.072 0.245
+      vertex 0.095 0.072 0.245
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -0.095 0.094 0.245
+      vertex -0.095 0.094 0.115
+      vertex -0.095 0.072 0.115
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -0.095 0.094 0.245
+      vertex -0.095 0.072 0.115
+      vertex -0.095 0.072 0.245
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.095 0.072 0.115
+      vertex 0.095 0.072 0.115
+      vertex 0.095 0.072 0.245
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.095 0.072 0.115
+      vertex 0.095 0.072 0.245
+      vertex -0.095 0.072 0.245
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.235 0.078 0.375
+      vertex 0.235 0.078 0.375
+      vertex 0.235 0.078 -0.015
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.235 0.078 0.375
+      vertex 0.235 0.078 -0.015
+      vertex -0.235 0.078 -0.015
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -0.235 0.078 -0.015
+      vertex 0.235 0.078 -0.015
+      vertex 0.235 0.052 -0.015
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -0.235 0.078 -0.015
+      vertex 0.235 0.052 -0.015
+      vertex -0.235 0.052 -0.015
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0.235 0.078 -0.015
+      vertex 0.235 0.078 0.375
+      vertex 0.235 0.052 0.375
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0.235 0.078 -0.015
+      vertex 0.235 0.052 0.375
+      vertex 0.235 0.052 -0.015
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0.235 0.078 0.375
+      vertex -0.235 0.078 0.375
+      vertex -0.235 0.052 0.375
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0.235 0.078 0.375
+      vertex -0.235 0.052 0.375
+      vertex 0.235 0.052 0.375
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -0.235 0.078 0.375
+      vertex -0.235 0.078 -0.015
+      vertex -0.235 0.052 -0.015
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -0.235 0.078 0.375
+      vertex -0.235 0.052 -0.015
+      vertex -0.235 0.052 0.375
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.235 0.052 -0.015
+      vertex 0.235 0.052 -0.015
+      vertex 0.235 0.052 0.375
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.235 0.052 -0.015
+      vertex 0.235 0.052 0.375
+      vertex -0.235 0.052 0.375
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.5 0.059 -0.5
+      vertex -0.5 0.059 0.49
+      vertex -0.47 0.059 0.52
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.5 0.059 -0.5
+      vertex -0.47 0.059 0.52
+      vertex 0.36 0.059 0.52
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.5 0.059 -0.5
+      vertex 0.36 0.059 0.52
+      vertex 0.5 0.059 0.38
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.5 0.059 -0.5
+      vertex 0.5 0.059 0.38
+      vertex 0.5 0.059 -0.5
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.5 0.059 -0.5
+      vertex 0.5 0.059 -0.5
+      vertex 0.48 0.059 -0.52
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.5 0.059 -0.5
+      vertex 0.48 0.059 -0.52
+      vertex -0.48 0.059 -0.52
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -0.48 0.059 -0.52
+      vertex 0.48 0.059 -0.52
+      vertex 0.48 -0.059 -0.52
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -0.48 0.059 -0.52
+      vertex 0.48 -0.059 -0.52
+      vertex -0.48 -0.059 -0.52
+    endloop
+  endfacet
+  facet normal 0.70711 0 -0.70711
+    outer loop
+      vertex 0.48 0.059 -0.52
+      vertex 0.5 0.059 -0.5
+      vertex 0.5 -0.059 -0.5
+    endloop
+  endfacet
+  facet normal 0.70711 0 -0.70711
+    outer loop
+      vertex 0.48 0.059 -0.52
+      vertex 0.5 -0.059 -0.5
+      vertex 0.48 -0.059 -0.52
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0.5 0.059 -0.5
+      vertex 0.5 0.059 0.38
+      vertex 0.5 -0.059 0.38
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0.5 0.059 -0.5
+      vertex 0.5 -0.059 0.38
+      vertex 0.5 -0.059 -0.5
+    endloop
+  endfacet
+  facet normal 0.70711 0 0.70711
+    outer loop
+      vertex 0.5 0.059 0.38
+      vertex 0.36 0.059 0.52
+      vertex 0.36 -0.059 0.52
+    endloop
+  endfacet
+  facet normal 0.70711 0 0.70711
+    outer loop
+      vertex 0.5 0.059 0.38
+      vertex 0.36 -0.059 0.52
+      vertex 0.5 -0.059 0.38
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0.36 0.059 0.52
+      vertex -0.47 0.059 0.52
+      vertex -0.47 -0.059 0.52
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0.36 0.059 0.52
+      vertex -0.47 -0.059 0.52
+      vertex 0.36 -0.059 0.52
+    endloop
+  endfacet
+  facet normal -0.70711 0 0.70711
+    outer loop
+      vertex -0.47 0.059 0.52
+      vertex -0.5 0.059 0.49
+      vertex -0.5 -0.059 0.49
+    endloop
+  endfacet
+  facet normal -0.70711 0 0.70711
+    outer loop
+      vertex -0.47 0.059 0.52
+      vertex -0.5 -0.059 0.49
+      vertex -0.47 -0.059 0.52
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -0.5 0.059 0.49
+      vertex -0.5 0.059 -0.5
+      vertex -0.5 -0.059 -0.5
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -0.5 0.059 0.49
+      vertex -0.5 -0.059 -0.5
+      vertex -0.5 -0.059 0.49
+    endloop
+  endfacet
+  facet normal -0.70711 0 -0.70711
+    outer loop
+      vertex -0.5 0.059 -0.5
+      vertex -0.48 0.059 -0.52
+      vertex -0.48 -0.059 -0.52
+    endloop
+  endfacet
+  facet normal -0.70711 0 -0.70711
+    outer loop
+      vertex -0.5 0.059 -0.5
+      vertex -0.48 -0.059 -0.52
+      vertex -0.5 -0.059 -0.5
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.48 -0.059 -0.52
+      vertex 0.48 -0.059 -0.52
+      vertex 0.5 -0.059 -0.5
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.48 -0.059 -0.52
+      vertex 0.5 -0.059 -0.5
+      vertex 0.5 -0.059 0.38
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.48 -0.059 -0.52
+      vertex 0.5 -0.059 0.38
+      vertex 0.36 -0.059 0.52
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.48 -0.059 -0.52
+      vertex 0.36 -0.059 0.52
+      vertex -0.47 -0.059 0.52
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.48 -0.059 -0.52
+      vertex -0.47 -0.059 0.52
+      vertex -0.5 -0.059 0.49
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.48 -0.059 -0.52
+      vertex -0.5 -0.059 0.49
+      vertex -0.5 -0.059 -0.5
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.257 -0.0535 0.518
+      vertex 0.303 -0.0535 0.518
+      vertex 0.303 -0.0535 0.148
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.257 -0.0535 0.518
+      vertex 0.303 -0.0535 0.148
+      vertex -0.257 -0.0535 0.148
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -0.257 -0.0535 0.148
+      vertex 0.303 -0.0535 0.148
+      vertex 0.303 -0.0785 0.148
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -0.257 -0.0535 0.148
+      vertex 0.303 -0.0785 0.148
+      vertex -0.257 -0.0785 0.148
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0.303 -0.0535 0.148
+      vertex 0.303 -0.0535 0.518
+      vertex 0.303 -0.0785 0.518
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0.303 -0.0535 0.148
+      vertex 0.303 -0.0785 0.518
+      vertex 0.303 -0.0785 0.148
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0.303 -0.0535 0.518
+      vertex -0.257 -0.0535 0.518
+      vertex -0.257 -0.0785 0.518
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0.303 -0.0535 0.518
+      vertex -0.257 -0.0785 0.518
+      vertex 0.303 -0.0785 0.518
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -0.257 -0.0535 0.518
+      vertex -0.257 -0.0535 0.148
+      vertex -0.257 -0.0785 0.148
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -0.257 -0.0535 0.518
+      vertex -0.257 -0.0785 0.148
+      vertex -0.257 -0.0785 0.518
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.257 -0.0785 0.148
+      vertex 0.303 -0.0785 0.148
+      vertex 0.303 -0.0785 0.518
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.257 -0.0785 0.148
+      vertex 0.303 -0.0785 0.518
+      vertex -0.257 -0.0785 0.518
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 0.11 -0.0735 0.457
+      vertex 0.23 -0.0735 0.457
+      vertex 0.23 -0.0735 0.217
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 0.11 -0.0735 0.457
+      vertex 0.23 -0.0735 0.217
+      vertex 0.11 -0.0735 0.217
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 0.11 -0.0735 0.217
+      vertex 0.23 -0.0735 0.217
+      vertex 0.23 -0.0865 0.217
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 0.11 -0.0735 0.217
+      vertex 0.23 -0.0865 0.217
+      vertex 0.11 -0.0865 0.217
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0.23 -0.0735 0.217
+      vertex 0.23 -0.0735 0.457
+      vertex 0.23 -0.0865 0.457
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0.23 -0.0735 0.217
+      vertex 0.23 -0.0865 0.457
+      vertex 0.23 -0.0865 0.217
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0.23 -0.0735 0.457
+      vertex 0.11 -0.0735 0.457
+      vertex 0.11 -0.0865 0.457
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0.23 -0.0735 0.457
+      vertex 0.11 -0.0865 0.457
+      vertex 0.23 -0.0865 0.457
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex 0.11 -0.0735 0.457
+      vertex 0.11 -0.0735 0.217
+      vertex 0.11 -0.0865 0.217
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex 0.11 -0.0735 0.457
+      vertex 0.11 -0.0865 0.217
+      vertex 0.11 -0.0865 0.457
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 0.11 -0.0865 0.217
+      vertex 0.23 -0.0865 0.217
+      vertex 0.23 -0.0865 0.457
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 0.11 -0.0865 0.217
+      vertex 0.23 -0.0865 0.457
+      vertex 0.11 -0.0865 0.457
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.38 -0.0485 0.016
+      vertex 0.38 -0.0485 0.016
+      vertex 0.38 -0.0485 -0.444
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.38 -0.0485 0.016
+      vertex 0.38 -0.0485 -0.444
+      vertex -0.38 -0.0485 -0.444
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -0.38 -0.0485 -0.444
+      vertex 0.38 -0.0485 -0.444
+      vertex 0.38 -0.0735 -0.444
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -0.38 -0.0485 -0.444
+      vertex 0.38 -0.0735 -0.444
+      vertex -0.38 -0.0735 -0.444
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0.38 -0.0485 -0.444
+      vertex 0.38 -0.0485 0.016
+      vertex 0.38 -0.0735 0.016
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0.38 -0.0485 -0.444
+      vertex 0.38 -0.0735 0.016
+      vertex 0.38 -0.0735 -0.444
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0.38 -0.0485 0.016
+      vertex -0.38 -0.0485 0.016
+      vertex -0.38 -0.0735 0.016
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0.38 -0.0485 0.016
+      vertex -0.38 -0.0735 0.016
+      vertex 0.38 -0.0735 0.016
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -0.38 -0.0485 0.016
+      vertex -0.38 -0.0485 -0.444
+      vertex -0.38 -0.0735 -0.444
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -0.38 -0.0485 0.016
+      vertex -0.38 -0.0735 -0.444
+      vertex -0.38 -0.0735 0.016
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.38 -0.0735 -0.444
+      vertex 0.38 -0.0735 -0.444
+      vertex 0.38 -0.0735 0.016
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.38 -0.0735 -0.444
+      vertex 0.38 -0.0735 0.016
+      vertex -0.38 -0.0735 0.016
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.38 -0.0685 -0.0135
+      vertex 0.38 -0.0685 -0.0135
+      vertex 0.38 -0.0685 -0.0985
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.38 -0.0685 -0.0135
+      vertex 0.38 -0.0685 -0.0985
+      vertex -0.38 -0.0685 -0.0985
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -0.38 -0.0685 -0.0985
+      vertex 0.38 -0.0685 -0.0985
+      vertex 0.38 -0.0835 -0.0985
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -0.38 -0.0685 -0.0985
+      vertex 0.38 -0.0835 -0.0985
+      vertex -0.38 -0.0835 -0.0985
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0.38 -0.0685 -0.0985
+      vertex 0.38 -0.0685 -0.0135
+      vertex 0.38 -0.0835 -0.0135
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0.38 -0.0685 -0.0985
+      vertex 0.38 -0.0835 -0.0135
+      vertex 0.38 -0.0835 -0.0985
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0.38 -0.0685 -0.0135
+      vertex -0.38 -0.0685 -0.0135
+      vertex -0.38 -0.0835 -0.0135
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0.38 -0.0685 -0.0135
+      vertex -0.38 -0.0835 -0.0135
+      vertex 0.38 -0.0835 -0.0135
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -0.38 -0.0685 -0.0135
+      vertex -0.38 -0.0685 -0.0985
+      vertex -0.38 -0.0835 -0.0985
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -0.38 -0.0685 -0.0135
+      vertex -0.38 -0.0835 -0.0985
+      vertex -0.38 -0.0835 -0.0135
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.38 -0.0835 -0.0985
+      vertex 0.38 -0.0835 -0.0985
+      vertex 0.38 -0.0835 -0.0135
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.38 -0.0835 -0.0985
+      vertex 0.38 -0.0835 -0.0135
+      vertex -0.38 -0.0835 -0.0135
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.315 -0.068 -0.1715
+      vertex 0.115 -0.068 -0.1715
+      vertex 0.115 -0.068 -0.2045
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.315 -0.068 -0.1715
+      vertex 0.115 -0.068 -0.2045
+      vertex -0.315 -0.068 -0.2045
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -0.315 -0.068 -0.2045
+      vertex 0.115 -0.068 -0.2045
+      vertex 0.115 -0.084 -0.2045
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -0.315 -0.068 -0.2045
+      vertex 0.115 -0.084 -0.2045
+      vertex -0.315 -0.084 -0.2045
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0.115 -0.068 -0.2045
+      vertex 0.115 -0.068 -0.1715
+      vertex 0.115 -0.084 -0.1715
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0.115 -0.068 -0.2045
+      vertex 0.115 -0.084 -0.1715
+      vertex 0.115 -0.084 -0.2045
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0.115 -0.068 -0.1715
+      vertex -0.315 -0.068 -0.1715
+      vertex -0.315 -0.084 -0.1715
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0.115 -0.068 -0.1715
+      vertex -0.315 -0.084 -0.1715
+      vertex 0.115 -0.084 -0.1715
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -0.315 -0.068 -0.1715
+      vertex -0.315 -0.068 -0.2045
+      vertex -0.315 -0.084 -0.2045
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -0.315 -0.068 -0.1715
+      vertex -0.315 -0.084 -0.2045
+      vertex -0.315 -0.084 -0.1715
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.315 -0.084 -0.2045
+      vertex 0.115 -0.084 -0.2045
+      vertex 0.115 -0.084 -0.1715
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.315 -0.084 -0.2045
+      vertex 0.115 -0.084 -0.1715
+      vertex -0.315 -0.084 -0.1715
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.315 -0.068 -0.274
+      vertex 0.025 -0.068 -0.274
+      vertex 0.025 -0.068 -0.296
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.315 -0.068 -0.274
+      vertex 0.025 -0.068 -0.296
+      vertex -0.315 -0.068 -0.296
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -0.315 -0.068 -0.296
+      vertex 0.025 -0.068 -0.296
+      vertex 0.025 -0.084 -0.296
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -0.315 -0.068 -0.296
+      vertex 0.025 -0.084 -0.296
+      vertex -0.315 -0.084 -0.296
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0.025 -0.068 -0.296
+      vertex 0.025 -0.068 -0.274
+      vertex 0.025 -0.084 -0.274
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 0.025 -0.068 -0.296
+      vertex 0.025 -0.084 -0.274
+      vertex 0.025 -0.084 -0.296
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0.025 -0.068 -0.274
+      vertex -0.315 -0.068 -0.274
+      vertex -0.315 -0.084 -0.274
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0.025 -0.068 -0.274
+      vertex -0.315 -0.084 -0.274
+      vertex 0.025 -0.084 -0.274
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -0.315 -0.068 -0.274
+      vertex -0.315 -0.068 -0.296
+      vertex -0.315 -0.084 -0.296
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -0.315 -0.068 -0.274
+      vertex -0.315 -0.084 -0.296
+      vertex -0.315 -0.084 -0.274
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.315 -0.084 -0.296
+      vertex 0.025 -0.084 -0.296
+      vertex 0.025 -0.084 -0.274
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.315 -0.084 -0.296
+      vertex 0.025 -0.084 -0.274
+      vertex -0.315 -0.084 -0.274
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.4275 -0.0545 -0.383
+      vertex -0.3525 -0.0545 -0.383
+      vertex -0.3525 -0.0545 -0.455
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex -0.4275 -0.0545 -0.383
+      vertex -0.3525 -0.0545 -0.455
+      vertex -0.4275 -0.0545 -0.455
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -0.4275 -0.0545 -0.455
+      vertex -0.3525 -0.0545 -0.455
+      vertex -0.3525 -0.0755 -0.455
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -0.4275 -0.0545 -0.455
+      vertex -0.3525 -0.0755 -0.455
+      vertex -0.4275 -0.0755 -0.455
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex -0.3525 -0.0545 -0.455
+      vertex -0.3525 -0.0545 -0.383
+      vertex -0.3525 -0.0755 -0.383
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex -0.3525 -0.0545 -0.455
+      vertex -0.3525 -0.0755 -0.383
+      vertex -0.3525 -0.0755 -0.455
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex -0.3525 -0.0545 -0.383
+      vertex -0.4275 -0.0545 -0.383
+      vertex -0.4275 -0.0755 -0.383
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex -0.3525 -0.0545 -0.383
+      vertex -0.4275 -0.0755 -0.383
+      vertex -0.3525 -0.0755 -0.383
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -0.4275 -0.0545 -0.383
+      vertex -0.4275 -0.0545 -0.455
+      vertex -0.4275 -0.0755 -0.455
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -0.4275 -0.0545 -0.383
+      vertex -0.4275 -0.0755 -0.455
+      vertex -0.4275 -0.0755 -0.383
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.4275 -0.0755 -0.455
+      vertex -0.3525 -0.0755 -0.455
+      vertex -0.3525 -0.0755 -0.383
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex -0.4275 -0.0755 -0.455
+      vertex -0.3525 -0.0755 -0.383
+      vertex -0.4275 -0.0755 -0.383
+    endloop
+  endfacet
+endsolid kenitoa_project_disk
+```
+<!-- model:end -->
 
 </details>
 
----
+<a name="selected-work"></a>
 
-### 02 / AI Librarian Agent
+## 프로젝트 디스켓
 
-<div align="center">
+제목을 선택하면 그 작품을 띄운 CRT가 열립니다. 본체를 드래그해 돌리고, 모형 옆의 주황색 디스켓을 누르면 다음 작품으로 넘어갑니다.
 
-[![AI LIBRARIAN — 도서 검색, 이용자별 기억, 근거 기반 답변을 나타내는 애니메이션.](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=26&duration=2200&pause=1500&color=67E8F9&background=0B1020&center=true&vCenter=true&multiline=true&width=480&height=132&lines=SEARCH+%3E+TOOL+EVIDENCE;USER+MEMORY+%3E+CONTEXT;GROUNDED+REPLIES&repeat=true)](https://github.com/kenitoa/AI-Librarian-Agent)
+### [3D Campus ↗](https://kenitoa.github.io/kenitoa/#campus)
 
-</div>
+캠퍼스의 건물을 선택해 공간 정보를 찾습니다. 같은 자료를 2D 지도와 문자 목록으로도 탐색합니다. [저장소](https://github.com/kenitoa/-3D-) · [검증 기록](https://github.com/kenitoa/-3D-/blob/main/docs/validation.md)
 
-**검색 결과와 이용자별 기억을 연결하는 로컬 도서관 에이전트.**
+### [AI Librarian Agent ↗](https://kenitoa.github.io/kenitoa/#librarian)
 
-수업 자료의 도서 목록을 검색하고, 이용자의 독서 선호를 기억하며, 도구 결과에 근거해 답합니다. 입력 가드레일과 최종 응답 검증을 대화 흐름에 연결했습니다.
+수업 자료의 도서 11권을 검색하고, 이용자별 독서 취향과 검색 결과를 답변에 반영합니다. [저장소](https://github.com/kenitoa/AI-Librarian-Agent) · [CMD 시연](https://youtu.be/6JLd9IuQius)
 
-- **사용 흐름** — 질문 → 도서 검색 도구 → 이용자별 문맥 → 근거 기반 안내.
-- **설계 포인트** — 모델의 도구 선택과 필수 검증 호출을 구분하고, 제공되지 않은 정보는 명확히 안내합니다.
+### [MuWorld ↗](https://kenitoa.github.io/kenitoa/#muworld)
 
-`Python` `LangChain / LangGraph` `Ollama / Qwen` `Scoped Memory`
-
-[▶ 실제 CMD 데모](https://youtu.be/6JLd9IuQius) · [코드 보기 ↗](https://github.com/kenitoa/AI-Librarian-Agent) · [실모델 검증 코드 ↗](https://github.com/kenitoa/AI-Librarian-Agent/blob/main/validate_live.py)
+음악을 분석해 채보를 편집하고, 플레이가 끝나면 입력 타이밍을 리플레이로 돌아봅니다. [저장소](https://github.com/kenitoa/MuWorld) · [이전 버전 검증 기록](https://github.com/kenitoa/MuWorld/blob/version-2/front%20interface/docs/quality-validation.md)
 
 <details>
-<summary>데이터·메모리·검증 범위 펼치기</summary>
+<summary>실제 프로젝트 화면과 시연 보기</summary>
 
-공개 README에는 단위 검사와 실제 로컬 모델 시나리오의 실행 기록이 있습니다. 위 데모와 기록은 해당 저장소의 검증 근거이며, 프로필을 읽는 시점의 모델 서버 상태를 뜻하지 않습니다.
-
-검색 대상은 수업 자료에 제공된 11권의 제목·저자입니다. 실제 도서관 API·대출 처리·RAG·영구 DB는 포함하지 않으며, 이용자별 기억은 프로세스 종료 시 소멸합니다.
+- **3D Campus** · [데스크톱 QA 화면](https://raw.githubusercontent.com/kenitoa/-3D-/main/evidence/screenshots/refinement-live-desktop.png) · [모바일 QA 화면](https://raw.githubusercontent.com/kenitoa/-3D-/main/evidence/screenshots/refinement-live-mobile.png)
+- **AI Librarian Agent** · [로컬 모델 시연](https://youtu.be/6JLd9IuQius) · [실모델 시나리오 코드](https://github.com/kenitoa/AI-Librarian-Agent/blob/main/validate_live.py)
+- **MuWorld** · [이전 버전의 곡 선택 화면](https://raw.githubusercontent.com/kenitoa/MuWorld/version-2/media/image.png)
 
 </details>
 
----
+<a name="more-projects"></a>
+<a name="project-archive"></a>
 
-### 03 / MuWorld
-
-[![MUWORLD — 보라와 핑크 파형이 움직이는 리듬게임 타이틀. 실제 곡 선택 화면은 아래에서 펼쳐 볼 수 있습니다.](https://capsule-render.vercel.app/api?type=waving&color=0:4F46E5,50:9333EA,100:EC4899&height=200&section=header&text=MUWORLD&fontSize=76&fontColor=FFFFFF&animation=twinkling&fontAlignY=42)](https://github.com/kenitoa/MuWorld)
-
-**음악을 분석하고, 채보를 만들고, 직접 플레이하는 리듬게임.**
-
-C#으로 만든 Windows 리듬게임입니다. 다양한 키 구성과 노트 유형에 입력 보정·리플레이·차트 편집을 연결해, 곡을 준비하고 플레이를 돌아보는 과정을 구성했습니다.
-
-- **사용 흐름** — 곡 선택 → 채보 준비·난이도 선택 → 플레이 → 기록·리플레이 확인.
-- **설계 포인트** — 음악 분석과 패턴 생성, 타이밍 설정과 편집 기능을 함께 다룹니다.
-
-`C#` `.NET 9` `Windows Forms` `Rhythm Game`
-
-[코드 보기 ↗](https://github.com/kenitoa/MuWorld) · [이전 버전 품질 검증 기록 ↗](https://github.com/kenitoa/MuWorld/blob/version-2/front%20interface/docs/quality-validation.md)
+## 프로젝트 서랍
 
 <details>
-<summary>실제 곡 선택 화면과 확인 범위 펼치기</summary>
+<summary><strong>로컬 AI와 언어 도구</strong></summary>
 
-![MuWorld 이전 버전에 공개된 실제 네온 계열 곡 선택 UI.](https://raw.githubusercontent.com/kenitoa/MuWorld/version-2/media/image.png)
-
-공개 소스·화면·품질 문서를 바탕으로 소개합니다. 자동 검사와 실제 청감·사람 플레이·모든 코덱 및 기기에서의 확인은 서로 다른 검증입니다.
-
-</details>
-
----
-
-## More Projects
-
-**일상에서 사용하는 도구부터, 직접 만드는 작업공간까지.**
-
-### Local AI / 로컬 모델을 하나의 Windows 작업공간으로
-
-모델 선택·대화·마켓·로그 확인을 데스크톱 인터페이스에 모았습니다. WPF의 WebView2 화면과 ASP.NET API, Ollama 실행 계층을 연결합니다.
-
-`C#` `ASP.NET Core` `WPF / WebView2` `Ollama`
-
-[코드·실행 방법 ↗](https://github.com/kenitoa/local-ai)
-
-<details>
-<summary>초기 UI 화면과 현재 MVP 범위</summary>
-
-![Local AI 공개 웹 UI 소스를 연 초기 화면. 실제 모델 응답이나 WPF 통합 실행의 증거는 아닙니다.](https://raw.githubusercontent.com/kenitoa/kenitoa/main/assets/local-ai.png)
-
-현재 공개 문서는 Ollama adapter, 공통 Expert 구조, 규칙 기반 라우팅, Single/Pipeline 기반을 MVP로 설명합니다. 병렬 실행 고도화·Judge 평가·자동 fallback은 향후 확장 영역입니다. 위 이미지는 초기 웹 UI이며 실제 모델 추론을 시연한 화면은 아닙니다.
-
-</details>
-
-### Automade / 화면 편집에서 실행 가능한 웹 결과물까지
-
-캔버스와 속성 패널에서 화면을 편집하고 반응형 미리보기를 확인합니다. 프로젝트 저장·복구와 소스·빌드·독립 실행 패키지 생성을 연결한 웹 제작 도구입니다.
-
-`React` `TypeScript` `Vite / Node.js` `SQLite`
-
-[코드·구현 범위 ↗](https://github.com/kenitoa/automade-web-site)
-
-### CozyNote / 기록과 음악, 작은 카페가 함께 있는 작업공간
-
-JavaFX로 만든 카페·음악·메모 작업공간입니다. 리치 텍스트 메모의 검색·분류·자동 저장에 휴지통·이전 버전·백업 복원을 연결합니다.
-
-`Java 21` `JavaFX` `SQLite` `Desktop App`
-
-[코드 보기 ↗](https://github.com/kenitoa/CozyNote) · [카페 개편 기록 ↗](https://github.com/kenitoa/CozyNote/blob/main/docs/cafe-redesign.md)
-
-### Beyond the Showcase
-
-- **[War-Achive](https://github.com/kenitoa/War-Achive)** — 역사 자료를 검색·연표·주제로 탐색하는 웹·모바일 아카이브. 주장별 출처와 콘텐츠 검수 흐름을 함께 다룹니다.
-- **[Project-virtual-AI](https://github.com/kenitoa/Project-virtual-AI)** — 협업 중인 가상 AI 캐릭터 제어 기반. 공개 `main`의 비동기 대기열·취소·늦은 응답 차단·제한된 대화 기록을 중심으로 소개합니다. 음성·아바타·방송 통합은 공개 문서의 후속 범위입니다.
-
----
-
-## How I Build
-
-**화면에서 이해할 수 있는 흐름을 만들고, 코드에서 확인할 수 있는 근거를 남깁니다.**
-
-**01 / 실행 상태를 드러냅니다.**
-Local AI의 실행 로그와 Project-virtual-AI의 요청·취소 흐름처럼, 사용자가 진행과 실패를 이해할 수 있는 경계를 만듭니다.
-
-**02 / 작업을 보존합니다.**
-CozyNote와 Automade에서 저장·복원·실패 상태를 작업 흐름에 포함합니다. 작성한 내용과 다시 돌아오는 경험을 함께 다룹니다.
-
-**03 / 근거와 확인 범위를 남깁니다.**
-AI Librarian의 도구 결과, 3D Campus의 공간 자료, War-Achive의 출처를 구분합니다. 구현·검증 기록·추가 확인이 필요한 영역을 각각 설명합니다.
-
----
-
-## Tools in Practice
-
-**기술은 실제 프로젝트에서 맡은 역할로 소개합니다.**
-
-| 분야 | 기술과 사용한 곳 |
-| :--- | :--- |
-| **AI & Language** | **Python · LangChain · LangGraph · Ollama** — AI Librarian의 도구 호출·문맥·검증, 한국어 질문 변환 도구의 규칙 처리 |
-| **Windows & Desktop** | **C# · ASP.NET · WPF · WebView2 · JavaFX** — Local AI의 실행 계층, MuWorld의 리듬게임, CozyNote의 작업공간 |
-| **Web & Creation** | **TypeScript · React · Vite · Next.js · Node.js** — Automade의 시각 편집·패키지 생성, War-Achive의 자료 탐색 |
-| **Space & Data** | **Babylon.js · SQLite · SQL · PowerShell** — 캠퍼스 3D, 로컬 데이터 저장, 언어 규칙과 문서 기반 폴더 생성 |
-
-<details>
-<summary>다음에 탐구할 질문 / Planned</summary>
-
-아래 항목은 현재 구현 완료가 아닌 향후 탐구 방향입니다.
-
-- **Local AI** — 도구 실행 범위와 실패 상태를 인터페이스에서 어떻게 전달할까?
-- **MCP 도구 연결** — 파일 검색과 폴더 생성 미리보기를 재사용 가능한 도구로 연결할 수 있을까?
-- **AI 평가·실행 기록** — 모델·입력·실패·취소·응답 시간을 함께 비교하는 기록을 어떻게 만들까?
-- **브라우저 그래픽** — 3D Campus의 기기별 로딩·탐색 성능을 측정하고 WebGPU 채택 효과를 비교할 수 있을까?
-
-</details>
-
----
-
-## Project Archive
-
-**공개 프로젝트를 관심 있는 분야에서 찾아보세요.**
-
-<details>
-<summary>AI & Language / 도구 호출·모델 실행·언어 규칙</summary>
-
-- [AI-Librarian-Agent](https://github.com/kenitoa/AI-Librarian-Agent) — 로컬 도서 검색 에이전트, 이용자별 메모리와 근거 기반 회신.
-- [local-ai](https://github.com/kenitoa/local-ai) — Windows 로컬 AI 데스크톱과 모델 실행 계층.
-- [Project-virtual-AI](https://github.com/kenitoa/Project-virtual-AI) — **협업·진행 중.** 비동기 캐릭터 제어와 요청 취소 기반.
-- [text-to-make-question](https://github.com/kenitoa/text-to-make-question) — 한국어 조사·어미·SQL 규칙으로 일반 발화를 질문으로 변환. 실제 STT 엔진이나 LLM 생성기와 구분합니다.
+- [Local AI 초기 화면](assets/local-ai.png) · 모델 선택부터 대화와 실행 로그 확인까지 한곳에서 하는 Windows용 Ollama 작업공간의 UI 기록.
+- [AI Librarian Agent](https://github.com/kenitoa/AI-Librarian-Agent) · 검색 도구, 이용자별 메모리, 답변 검증을 연결한 Python 에이전트.
+- [Project-virtual-AI](https://github.com/kenitoa/Project-virtual-AI) · 협업 중인 캐릭터 제어 프로젝트. 비동기 요청 대기열과 취소된 요청의 늦은 응답 처리를 다룹니다.
+- [text-to-make-question](https://github.com/kenitoa/text-to-make-question) · 조사와 어미 규칙을 사용해 한국어 평서문을 질문으로 변환하는 도구.
 
 </details>
 
 <details>
-<summary>Tools & Workspaces / 메모·제작·검색·자동화</summary>
+<summary><strong>데스크톱과 제작 도구</strong></summary>
 
-- [CozyNote](https://github.com/kenitoa/CozyNote) — 카페·음악·메모와 저장·복구를 다루는 JavaFX 앱.
-- [automade-web-site](https://github.com/kenitoa/automade-web-site) — 웹 시각 편집과 실행 패키지 생성.
-- [PC-search-all-file](https://github.com/kenitoa/PC-search-all-file) — 드라이브 확인·파일 색인·파일명과 경로 검색을 분리한 Python 도구.
-- [auto-folder](https://github.com/kenitoa/auto-folder) — 문서의 명시적 트리와 제목 규칙을 폴더 구조로 변환하는 PowerShell 도구.
-
-</details>
-
-<details>
-<summary>Interactive Worlds / 공간·음악·역사 자료 탐색</summary>
-
-- [-3D- / 3D Campus](https://github.com/kenitoa/-3D-) — 캠퍼스 공간과 자료를 탐색하는 Babylon.js 인터페이스.
-- [MuWorld](https://github.com/kenitoa/MuWorld) — 음악 분석·채보·플레이·편집을 연결한 Windows 리듬게임.
-- [War-Achive](https://github.com/kenitoa/War-Achive) — 출처와 검수 흐름을 포함한 역사 자료 웹·모바일 아카이브.
+- [CozyNote](https://github.com/kenitoa/CozyNote) · 메모를 쓰고 음악을 듣는 JavaFX 카페. 자동 저장, 이전 버전, 백업 복원을 지원합니다. [화면](assets/cozynote.png) · [카페 개편 기록](https://github.com/kenitoa/CozyNote/blob/main/docs/cafe-redesign.md)
+- [Automade](https://github.com/kenitoa/automade-web-site) · 캔버스에서 화면을 편집하고 반응형 미리보기를 거쳐 독립 실행 패키지를 만드는 웹 제작 도구.
+- [PC-search-all-file](https://github.com/kenitoa/PC-search-all-file) · 드라이브의 파일을 색인하고 이름과 경로로 검색하는 Python 도구.
+- [auto-folder](https://github.com/kenitoa/auto-folder) · 문서에 적힌 트리와 제목에서 폴더 구조를 만드는 PowerShell 도구.
 
 </details>
 
 <details>
-<summary>Learning, Collaboration & Profile / 학습·포크·기타 공개 저장소</summary>
+<summary><strong>공간, 게임, 아카이브</strong></summary>
 
-- [mini-project](https://github.com/kenitoa/mini-project) — 알고리즘 문서와 Python 학습 실험. 완성 서비스와 구분한 학습 아카이브입니다.
-- [-](https://github.com/kenitoa/-) — **[hhs120121-gif/-](https://github.com/hhs120121-gif/-)의 포크.** 구체적인 본인 기여 범위를 확인하기 전에는 독자 대표작으로 소개하지 않습니다.
-- [kenitoa](https://github.com/kenitoa/kenitoa) — 이 프로필과 공개 프로젝트 메타데이터 유지관리.
+- [3D Campus](https://github.com/kenitoa/-3D-) · Babylon.js 장면과 건물 검색, 공간 정보, 자료 검토를 연결한 캠퍼스 인터페이스.
+- [MuWorld](https://github.com/kenitoa/MuWorld) · 채보 제작, 입력 보정, 플레이와 리플레이를 담은 C# 리듬게임.
+- [War-Achive](https://github.com/kenitoa/War-Achive) · 출처가 있는 역사 자료를 주제와 연표로 탐색하는 웹·모바일 아카이브.
+- [mini-project](https://github.com/kenitoa/mini-project) · 알고리즘 문서와 Python 학습 실험.
+- [포크 저장소](https://github.com/kenitoa/-) · [hhs120121-gif의 원본](https://github.com/hhs120121-gif/-)에서 분기한 저장소.
+- [kenitoa](https://github.com/kenitoa/kenitoa) · 지금 보고 있는 GitHub 프로필과 3D 작업실의 소스.
 
 </details>
 
-<details>
-<summary>공개 저장소 메타데이터 / 기존 자동 갱신 영역</summary>
+<a name="how-i-build"></a>
+<a name="tools-in-practice"></a>
 
-아래 날짜는 저장소 메타데이터의 확인일·push 날짜이며 기능 출시일이나 운영 검증일이 아닙니다. 자동 갱신 대상은 아래 세 저장소입니다.
+## 작업 노트
+
+| 만드는 동안 신경 쓰는 것 | 프로젝트에서의 선택 |
+| --- | --- |
+| **근거를 따라갈 수 있는 답변** | AI Librarian에서 LangGraph 도구 결과와 이용자별 문맥을 연결하고, 답변을 보내기 전에 검증합니다. |
+| **다시 열어도 이어지는 작업** | CozyNote의 JavaFX 편집기에서 SQLite에 저장한 메모의 이전 버전을 복원합니다. Automade에는 편집 중인 프로젝트를 저장하고 다시 여는 흐름을 두었습니다. |
+| **같은 정보를 찾는 여러 경로** | 3D Campus에서 TypeScript와 Babylon.js로 건물 선택을 구현하고, 2D 지도와 문자 탐색에서도 공간 정보를 찾을 수 있게 했습니다. |
+
+<details>
+<summary>공개 저장소의 최근 push와 릴리스</summary>
+
+아래 날짜는 GitHub에서 확인한 저장소 메타데이터입니다.
 
 <!-- metadata:start -->
-확인일: 2026-11-30 (UTC)
+확인일: 2026-12-06 (UTC)
 
-- [local-ai](https://github.com/kenitoa/local-ai) · 저장소 push: 2026-06-02 · 공개 릴리스 없음
+- [AI-Librarian-Agent](https://github.com/kenitoa/AI-Librarian-Agent) · 저장소 push: 2026-10-19 · 공개 릴리스 없음
 - [CozyNote](https://github.com/kenitoa/CozyNote) · 저장소 push: 2026-09-29 · 공개 릴리스 없음
 - [-3D-](https://github.com/kenitoa/-3D-) · 저장소 push: 2026-11-30 · 공개 릴리스 없음
 <!-- metadata:end -->
 
 </details>
 
-<details>
-<summary>프로필의 화면·모션·소개 기준</summary>
+<a name="find-me"></a>
 
-모션 패널은 프로젝트의 주제와 흐름을 표현하는 그래픽입니다. 실제 프로젝트 화면·동작 근거는 각 프로젝트의 펼치기 영역과 코드·데모·검증 문서에서 확인할 수 있습니다.
-
-소개는 공개 저장소와 문서 기준입니다. 별도 표기가 없는 외부 API·계정·결제·장비·운영 배포의 성공을 의미하지 않습니다. 모션을 읽지 않아도 제목·설명·링크로 같은 프로젝트를 탐색할 수 있습니다.
-
-타이틀과 파형은 [Capsule Render](https://github.com/kyechan99/capsule-render), 타이핑 모션은 [Readme Typing SVG](https://github.com/DenverCoder1/readme-typing-svg)를 사용합니다. 외부 그래픽 서비스의 응답 상태에 따라 표시가 달라질 수 있습니다.
-
-</details>
-
----
-
-## Find Me
-
-**코드에서 시작해, 만드는 과정까지 살펴보세요.**
-
-[GitHub / 공개 저장소 ↗](https://github.com/kenitoa?tab=repositories&type=public) · [Tistory / 개발 기록 ↗](https://kiseno3231.tistory.com/)
-
-프로젝트 질문과 재현 가능한 문제 제보는 해당 저장소의 Issues가 열려 있는 경우 그곳에 남겨주세요.
-
-<p align="center"><strong>KENITOA</strong><br>Software for work, thought, and play.</p>
-
-![시안·보라·핑크 파형으로 마무리하는 NEON ATLAS 푸터.](https://capsule-render.vercel.app/api?type=waving&color=0:06B6D4,50:7C3AED,100:EC4899&height=100&section=footer)
+[GitHub에서 김동민의 다른 작업 보기](https://github.com/kenitoa?tab=repositories&type=public) · [Tistory 개발 기록 읽기](https://kiseno3231.tistory.com/)

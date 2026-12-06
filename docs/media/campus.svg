@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="204" viewBox="0 0 320 204" role="img" aria-labelledby="title">
+  <title id="title">3D Campus · 등각 투영 캠퍼스 지도</title>
+  <rect width="320" height="204" fill="#102c27"/>
+  <path d="M0 29h320M0 176h320" stroke="#47745a"/>
+  <g fill="#c9ed9b" font-family="monospace" font-weight="bold" font-size="13" letter-spacing="1">
+    <text x="14" y="20">CAMPUS.MAP</text><text x="280" y="20">01</text>
+  </g>
+  <g fill="none" stroke="#335b47" stroke-width="1">
+    <path d="m24 127 141-70 137 63-138 69zM43 136l140-70m-116 81 137-71m-110 84 133-73m-104 85 128-74M48 115l140 65m-115-78 145 64m-119-77 145 64m-120-76 144 62"/>
+  </g>
+  <g stroke="#b3dea0" stroke-width="1.8" stroke-linejoin="round">
+    <path d="m58 111 43-21 50 22-44 22z" fill="#93b98c"/><path d="m58 111 49 23v21l-49-24z" fill="#487459"/><path d="m107 134 44-22v21l-44 22z" fill="#284b3c"/>
+    <path d="m104 81 50-25 48 22-50 26z" fill="#a9cb99"/><path d="m104 81 48 23v35l-48-24z" fill="#4e795d"/><path d="m152 104 50-26v34l-50 27z" fill="#335240"/>
+    <path d="m122 68 30-15 25 12-30 15z" fill="#b9d99e"/><path d="m122 68 25 12v8l-25-12z" fill="#769a76"/><path d="m147 80 30-15v8l-30 15z" fill="#365d48"/>
+    <path d="m184 114 35-18 37 17-36 19z" fill="#99ba88"/><path d="m184 114 36 18v18l-36-17z" fill="#57785a"/><path d="m220 132 36-19v18l-36 19z" fill="#335340"/>
+  </g>
+  <path d="m111 94 35 17m-35-9 35 17m-35-9 35 17m14-18 33-17m-33 26 33-17M65 123l34 16m87-14 27 13" fill="none" stroke="#b5d59a" stroke-width="2"/>
+  <path d="m90 150 34 16 45-23 19 8 33-17" fill="none" stroke="#ffae73" stroke-width="3" stroke-dasharray="5 4"/>
+  <g fill="#ffae73"><rect x="86" y="146" width="7" height="7"/><rect x="218" y="131" width="7" height="7"/></g>
+  <g fill="#a0c9a0" font-family="monospace" font-size="11"><text x="14" y="194">SPATIAL INDEX</text><text x="254" y="194">3D / 2D</text></g>
+</svg>

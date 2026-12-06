@@ -1,14 +1,14 @@
 """Refresh only public repository metadata; preserve README on any API failure."""
+
 import datetime
 import json
 import os
-from pathlib import Path
 import re
-import urllib.error
 import urllib.request
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPOS = ('local-ai', 'CozyNote', '-3D-')
+REPOS = ('AI-Librarian-Agent', 'CozyNote', '-3D-')
 
 
 def fetch(path):
@@ -31,9 +31,9 @@ def main():
     path = ROOT / 'README.md'
     original = path.read_text(encoding='utf-8')
     pattern = r'(?<=<!-- metadata:start -->).*?(?=<!-- metadata:end -->)'
-    if len(re.findall(pattern, original, re.S)) != 1:
+    if len(re.findall(pattern, original, re.DOTALL)) != 1:
         raise ValueError('Expected one metadata block')
-    updated = re.sub(pattern, lambda _: '\n' + '\n'.join(lines) + '\n', original, flags=re.S)
+    updated = re.sub(pattern, lambda _: '\n' + '\n'.join(lines) + '\n', original, flags=re.DOTALL)
     temporary = path.with_suffix('.md.tmp')
     temporary.write_text(updated, encoding='utf-8')
     temporary.replace(path)

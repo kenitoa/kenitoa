@@ -1,15 +1,47 @@
-name: Refresh profile metadata
+name: Verify profile and refresh metadata
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
   schedule:
     - cron: '15 3 * * 1'
 permissions:
-  contents: write
-concurrency:
-  group: profile-metadata
-  cancel-in-progress: false
+  contents: read
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install development tools
+        run: npm ci
+      - name: Check code, model, generated artwork and navigation
+        run: |
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run build -- --check
+          python scripts/check-profile.py --offline
+      - name: Exercise the 3D viewer in Chromium
+        run: |
+          npx --no-install playwright install --with-deps chromium
+          npm run test:browser
+
   refresh:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: verify
+    permissions:
+      contents: write
+    concurrency:
+      group: profile-metadata
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,6 +52,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/refresh-profile.py
+      - name: Check profile links and assets
+        run: python scripts/check-profile.py
       - name: Commit changed metadata
         run: |
           if git diff --quiet -- README.md; then exit 0; fi
@@ -28,5 +62,3 @@ jobs:
           git add README.md
           git commit -m 'docs: refresh public profile metadata'
           git push
-      - name: Check profile links and assets
-        run: python scripts/check-profile.py

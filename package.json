@@ -1,0 +1,19 @@
+{
+  "name": "kenitoa-workstation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint docs/*.js scripts/*.mjs tests/*.js playwright.config.js eslint.config.js",
+    "typecheck": "tsc --allowJs --checkJs --noEmit --strict --target ES2022 --module ESNext --lib ES2022,DOM,DOM.Iterable docs/model.js docs/webgl.js docs/workstation.js",
+    "test": "node --test scripts/workstation.test.mjs",
+    "test:browser": "playwright test",
+    "build": "node scripts/render-profile.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "typescript": "5.9.3"
+  }
+}
