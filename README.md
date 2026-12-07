@@ -1058,7 +1058,7 @@ endsolid kenitoa_project_disk
 아래 날짜는 GitHub에서 확인한 저장소 메타데이터입니다.
 
 <!-- metadata:start -->
-확인일: 2026-12-06 (UTC)
+확인일: 2026-12-07 (UTC)
 
 - [AI-Librarian-Agent](https://github.com/kenitoa/AI-Librarian-Agent) · 저장소 push: 2026-10-19 · 공개 릴리스 없음
 - [CozyNote](https://github.com/kenitoa/CozyNote) · 저장소 push: 2026-09-29 · 공개 릴리스 없음
