@@ -4,67 +4,113 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <div id="portfolio">
-
 <div id="start">
 <a name="start"></a>
-<a id="cover" href="https://kenitoa.github.io/kenitoa/">
-  <picture>
-    <source media="(max-width: 520px)" srcset="https://raw.githubusercontent.com/kenitoa/kenitoa/ebe80b73c90f730996e993869eda55b882984452/docs/media/profile-mobile.svg">
-    <img src="https://raw.githubusercontent.com/kenitoa/kenitoa/ebe80b73c90f730996e993869eda55b882984452/docs/media/profile.svg" width="100%" alt="Kenitoa’s Workstation · 디스켓을 바꿔 끼우는 3D 작업실 열기">
-  </picture>
-</a>
-<h1>김동민 <sub>kenitoa</sub></h1>
-<p>웹과 Windows에서 그래픽 도구와 게임을 만듭니다.</p>
-<p id="contact"><a href="https://kenitoa.github.io/kenitoa/">3D 작업실</a> · <a href="https://github.com/kenitoa?tab=repositories&amp;type=public">저장소</a> · <a href="https://kiseno3231.tistory.com/">블로그</a> · <a href="https://kiseno3231.tistory.com/guestbook">방명록</a></p>
-<p id="picker"><strong>미리보기나 흐름도 아래의 작품명을 눌러 보세요.</strong></p>
-<p id="covers" align="center">
-<a href="#campus" aria-label="3D Campus"><img width="33%" src="https://raw.githubusercontent.com/kenitoa/-3D-/2165ba3fff106a69a840bcaf46d3bb1a85575078/evidence/screenshots/desktop-refinement-public.png" alt="3D Campus · 장공관을 가까이서 본 화면"></a>
-<a href="#sketch" aria-label="2DSketcher"><img id="lumi" width="23%" src="https://raw.githubusercontent.com/kenitoa/V-Sketcher/3e752c1b87b41a3ab271f5b826d2ade5233e5b9c/Guide/lumi.webp" alt="2DSketcher · 보라색 머리의 예제 캐릭터 루미"></a>
-<a href="#rhythm" aria-label="MuWorld"><img width="41%" src="https://raw.githubusercontent.com/kenitoa/MuWorld/b5e6999e4d2738fcf4a6eb0f36e703b9e1215d4d/media/image.png" alt="MuWorld · 버전 2의 곡 선택 화면"></a>
-</p>
-<div id="paths">
+<p id="edition" align="center"><samp>WEB &amp; WINDOWS DEVELOPER</samp></p>
+<h1 align="center"><span>GRAPHICS</span> <span>×</span> <span>GAMES</span></h1>
+<p id="lead" align="center"><strong>캐릭터 편집기와 게임 판정 엔진을 만듭니다.</strong></p>
+<p id="featured" align="center"><a href="https://2dsketcher-promotion.vercel.app/">캐릭터 데모</a>　<a href="https://hanshin-campus.vercel.app/">3D 캠퍼스</a>　<a href="https://kiseno3231.tistory.com/">기술 블로그</a></p>
+</div>
+
+<div id="paths" align="center">
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 18
+    rankSpacing: 44
+    padding: 9
+  themeVariables:
+    fontSize: 18px
+---
 flowchart LR
-  accTitle: 김동민의 프로젝트 안내
-  accDescr: 캠퍼스 탐색은 3D Campus, 캐릭터 편집은 2DSketcher, 리듬 게임은 MuWorld, 웹 제작은 Automade로 이어집니다.
-  me(["김동민"])
-  me --> x0["캠퍼스 둘러보기"] --> campus(["3D Campus"])
-  me --> x1["그림 움직이기"] --> sketch(["2DSketcher"])
-  me --> x2["박자 맞추기"] --> rhythm(["MuWorld"])
-  me --> x3["사이트 조립하기"] --> automade(["Automade"])
-  classDef home fill:#162721,color:#cdf29c,stroke:#729363,stroke-width:2px
-  classDef task fill:#faf8ed,color:#24352d,stroke:#9aaa9f
-  class me home
-  class x0,x1,x2,x3 task
-  style campus fill:#c6edaa,color:#153424,stroke:#659b63
-  style sketch fill:#e7ceff,color:#452360,stroke:#9770b6
-  style rhythm fill:#bddafe,color:#192f60,stroke:#658dc5
-  style automade fill:#ffceab,color:#61280d,stroke:#be7953
-  linkStyle default stroke:#829b8b,stroke-width:2px
+  accTitle: 대표 프로젝트 4종의 입력과 결과
+  accDescr: 원화로 대화형 캐릭터를 만들고, 건물 좌표로 3D 지도를 그립니다. 키 입력 시각으로 노트를 판정하고, 블록을 조립해 웹사이트를 생성합니다.
+  subgraph stage[" "]
+    direction LR
+    a1("그림 한 장") s1@--> b1["2DSketcher<br/>리깅 · 로컬 AI"] t1@--> c1("대화형 캐릭터")
+    a2("건물 좌표") s2@--> b2["3D Campus<br/>3D 렌더링"] t2@--> c2("캠퍼스 지도")
+    a3("키 입력") s3@--> b3["MuWorld<br/>입력 시각 비교"] t3@--> c3("노트 판정")
+    a4("블록 조립") s4@--> b4["Automade<br/>코드 생성"] t4@--> c4("웹사이트")
+  end
+  s1@{ step: 1 }
+  s2@{ step: 1 }
+  s3@{ step: 1 }
+  s4@{ step: 1 }
+  t1@{ step: 2 }
+  t2@{ step: 2 }
+  t3@{ step: 2 }
+  t4@{ step: 2 }
+  classDef in fill:#0C1B30,stroke:#547193,color:#F3F8FF
+  classDef op fill:#161B37,stroke:#7181FC,color:#FFFFFF,stroke-width:2px
+  class a1,a2,a3,a4 in
+  class b1,b2,b3,b4 op
+  style stage fill:#080D21,stroke:#29355D,rx:18,ry:18
+  style c1 fill:#C3A3FF,stroke:#C3A3FF,color:#170936
+  style c2 fill:#51EDFF,stroke:#51EDFF,color:#021E28
+  style c3 fill:#FF87C3,stroke:#FF87C3,color:#320923
+  style c4 fill:#A4FBA4,stroke:#A4FBA4,color:#0B2C19
+  linkStyle 0,1 stroke:#C3A3FF,stroke-width:2px
+  linkStyle 2,3 stroke:#51EDFF,stroke-width:2px
+  linkStyle 4,5 stroke:#FF87C3,stroke-width:2px
+  linkStyle 6,7 stroke:#A4FBA4,stroke-width:2px
 ```
 
 </div>
-<p id="menu" align="center"><a href="#campus" data-action="캠퍼스 둘러보기"><b>3D Campus</b></a> · <a href="#sketch" data-action="그림 움직이기"><b>2DSketcher</b></a> · <a href="#rhythm" data-action="박자 맞추기"><b>MuWorld</b></a> · <a href="#automade" data-action="사이트 조립하기"><b>Automade</b></a></p>
+
+<p id="menu" align="center">
+<a href="#sketch"><samp>01</samp>&nbsp;<b>2DSketcher</b></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="#campus"><samp>02</samp>&nbsp;<b>3D&nbsp;Campus</b></a>　
+<a href="#rhythm"><samp>03</samp>&nbsp;<b>MuWorld</b></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="#automade"><samp>04</samp>&nbsp;<b>Automade</b></a>
+</p>
+<p id="guide" align="center"><sub>데모 4종 실행　<a href="https://raw.githubusercontent.com/kenitoa/kenitoa/main/README.md">README 원문</a> → <code>portfolio.html</code>로 저장 후 열기</sub></p>
+<div id="projects">
+
+<div id="sketch">
+<a name="sketch"></a>
+<h2><samp>01</samp>　2DSketcher</h2>
+<p><strong>몸통을 고정하고 고개만 움직이는 2D 리깅</strong><br><samp>TypeScript · Electron · Qwen2.5</samp></p>
+<p><a href="https://2dsketcher-promotion.vercel.app/"><b>원화와 메시 비교</b></a> · <a href="https://github.com/kenitoa/V-Sketcher">소스 코드</a></p>
+<div id="editor">
+<p align="center"><a href="https://github.com/kenitoa/V-Sketcher/blob/3e752c1b87b41a3ab271f5b826d2ade5233e5b9c/experiments/phase04/README.md"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/kenitoa/V-Sketcher/3e752c1b87b41a3ab271f5b826d2ade5233e5b9c/experiments/phase04/results/external-premium-00.png">
+  <img src="https://raw.githubusercontent.com/kenitoa/V-Sketcher/3e752c1b87b41a3ab271f5b826d2ade5233e5b9c/experiments/phase04/results/external-premium.gif" width="46%" alt="초기 외부 재생 실험에서 눈을 깜빡이고 고개를 움직이는 캐릭터">
+</picture></a>
+<a href="https://2dsketcher-promotion.vercel.app/"><img id="lumi" width="46%" src="https://raw.githubusercontent.com/kenitoa/V-Sketcher/3e752c1b87b41a3ab271f5b826d2ade5233e5b9c/Guide/lumi.webp" alt="보라색 단발의 루미 · 원화와 메시 비교 화면 열기"></a></p>
+<p align="center"><sub>Inochi Session 재생 실험　/　편집기 예제 루미</sub></p>
 </div>
 
-<div id="projects">
+<details>
+<summary><strong>정점별 회전 가중치</strong></summary>
+
+<p>머리 <b>6°</b> → 가중치 50% 지점 <b>3°</b> → 어깨 <b>0°</b></p>
+<p><a href="https://github.com/kenitoa/V-Sketcher/blob/3e752c1b87b41a3ab271f5b826d2ade5233e5b9c/packages/motion/index.ts#L81-L110">정점 가중치</a> · <a href="https://github.com/kenitoa/V-Sketcher/blob/3e752c1b87b41a3ab271f5b826d2ade5233e5b9c/packages/motion/geometry.ts#L38-L61">회전 계산</a> · <a href="https://github.com/kenitoa/V-Sketcher/blob/3e752c1b87b41a3ab271f5b826d2ade5233e5b9c/tests/motion.test.ts#L97-L129">몸통 고정 테스트</a></p>
+</details>
+
+<details>
+<summary><strong>로컬 AI 대화 길이 관리</strong></summary>
+
+<p>답변용 <b>320토큰</b> 확보 · 초과 시 오래된 문답부터 한 쌍씩 제거</p>
+<p><a href="https://github.com/kenitoa/V-Sketcher/blob/3e752c1b87b41a3ab271f5b826d2ade5233e5b9c/apps/desktop/character-chat.ts#L15-L39">토큰 계산</a> · <a href="https://github.com/kenitoa/V-Sketcher/blob/3e752c1b87b41a3ab271f5b826d2ade5233e5b9c/tests/character-chat.test.ts#L172-L202">메시지 축소 테스트</a></p>
+</details>
+<p class="back"><a href="#start">작품 목록</a>　<a href="#campus">다음 작품 · 3D Campus</a></p>
+</div>
 
 <div id="campus">
 <a name="campus"></a>
-<h2>한신대학교 3D 캠퍼스</h2>
-<p>처음 만든 지도에서 한신어린이집은 장준하통일관에 너무 가까웠고 방향도 틀렸습니다. 지금은 학교가 공개한 안내 지점과 제가 추정한 건물 외곽을 구분해 표시합니다.</p>
-<p><a href="https://hanshin-campus.vercel.app/"><b>캠퍼스 탐색하기</b></a> · <a href="https://kiseno3231.tistory.com/768">첫 모델 제작기</a> · <a href="https://github.com/kenitoa/-3D-">소스 코드</a></p>
+<h2><samp>02</samp>　3D Campus</h2>
+<p><strong>건물 15곳의 공식 좌표를 반영한 한신대 2D·3D 지도</strong><br><samp>TypeScript · Babylon.js · WGS84</samp></p>
+<p><a href="https://hanshin-campus.vercel.app/"><b>캠퍼스 탐색</b></a> · <a href="https://kiseno3231.tistory.com/768">제작기</a> · <a href="https://github.com/kenitoa/-3D-">소스 코드</a></p>
 <p id="views" align="center">
-<a href="https://raw.githubusercontent.com/kenitoa/-3D-/2165ba3fff106a69a840bcaf46d3bb1a85575078/evidence/screenshots/desktop-overview.png"><img width="49%" src="https://raw.githubusercontent.com/kenitoa/-3D-/2165ba3fff106a69a840bcaf46d3bb1a85575078/evidence/screenshots/desktop-overview.png" alt="캠퍼스 전체 조감도 크게 보기" loading="lazy"></a>
-<a href="https://raw.githubusercontent.com/kenitoa/-3D-/2165ba3fff106a69a840bcaf46d3bb1a85575078/evidence/screenshots/desktop-interior.png"><img width="49%" src="https://raw.githubusercontent.com/kenitoa/-3D-/2165ba3fff106a69a840bcaf46d3bb1a85575078/evidence/screenshots/desktop-interior.png" alt="산학관 2층 평면도 크게 보기" loading="lazy"></a>
+<a href="https://raw.githubusercontent.com/kenitoa/-3D-/2165ba3fff106a69a840bcaf46d3bb1a85575078/evidence/screenshots/desktop-platform-2d.png"><img width="49%" src="https://raw.githubusercontent.com/kenitoa/-3D-/2165ba3fff106a69a840bcaf46d3bb1a85575078/evidence/screenshots/desktop-platform-2d.png" alt="한신대 2D 안내도 크게 보기" loading="lazy"></a>
+<a href="https://raw.githubusercontent.com/kenitoa/-3D-/2165ba3fff106a69a840bcaf46d3bb1a85575078/evidence/screenshots/refinement-angle-preview.png"><img width="49%" src="https://raw.githubusercontent.com/kenitoa/-3D-/2165ba3fff106a69a840bcaf46d3bb1a85575078/evidence/screenshots/refinement-angle-preview.png" alt="같은 캠퍼스의 3D 조감도 크게 보기" loading="lazy"></a>
 </p>
 
 <div id="model">
 <details>
-<summary><strong>장공관 3D 모형 돌려 보기</strong></summary>
+<summary><strong>장공관 3D 회전</strong> · STL</summary>
 
-<p><a href="https://github.com/kenitoa/-3D-/blob/2165ba3fff106a69a840bcaf46d3bb1a85575078/src/models/janggong.js#L83-L130">프로젝트의 장공관 모델</a>을 18개 부품으로 단순화했습니다. 실측 모형은 아닙니다.</p>
+<p><a href="https://github.com/kenitoa/-3D-/blob/2165ba3fff106a69a840bcaf46d3bb1a85575078/src/models/janggong.js#L83-L130">장공관 모델</a> · 18개 부품으로 단순화한 비실측 모형</p>
 
 ```stl
 solid Janggong
@@ -1587,9 +1633,8 @@ endsolid Janggong
 </div>
 
 <details>
-<summary><strong>어린이집은 장준하통일관의 어느 쪽에 있을까요?</strong></summary>
+<summary><strong>주요 건물 3곳의 위치</strong> · GeoJSON</summary>
 
-<p>동남쪽입니다. 지도 위 세 점은 학교에서 안내하는 장공관과 장준하통일관, 한신어린이집의 위치입니다.</p>
 <div id="locations">
 
 ```geojson
@@ -1609,9 +1654,9 @@ endsolid Janggong
 </details>
 
 <details>
-<summary><strong>확대할 때 건물이 깜빡이지 않게 하려면</strong> · Babylon.js</summary>
+<summary><strong>확대·축소 시 모델 깜빡임 방지</strong> · LOD</summary>
 
-<p>확대할 때와 축소할 때의 전환 기준을 다르게 잡았습니다. 카메라와 건물 사이가 80m인 테스트에서는 화면 점유율이 11.5%가 되면 상세 모델을 불러오고, 8.5% 미만으로 내려가야 기본 모델로 돌아갑니다.</p>
+<p>80m 거리 테스트 · 화면 점유율 <b>11.5% 이상</b>에서 상세 모델, <b>8.5% 미만</b>에서 기본 모델로 전환</p>
 
 <table>
 <tr><th>비율</th><th>10%</th><th>12%</th><th>9%</th><th>8%</th></tr>
@@ -1620,56 +1665,32 @@ endsolid Janggong
 
 <p><a href="https://github.com/kenitoa/-3D-/blob/2165ba3fff106a69a840bcaf46d3bb1a85575078/src/scene/model-loader.ts#L78-L89">모델 선택 로직</a> · <a href="https://github.com/kenitoa/-3D-/blob/2165ba3fff106a69a840bcaf46d3bb1a85575078/tests/model-loader.test.mjs#L173-L181">전환 경계 테스트</a> · <a href="https://github.com/kenitoa/-3D-/blob/2165ba3fff106a69a840bcaf46d3bb1a85575078/src/scene/model-loader.ts#L254-L269">모델 수와 용량 제한</a></p>
 </details>
-<p class="back"><a href="#start">작품 목록</a>　<a href="#sketch">다음 작품 · 2DSketcher</a></p>
-</div>
-
-<div id="sketch">
-<a name="sketch"></a>
-<h2>2DSketcher</h2>
-<p>내가 그린 캐릭터가 고개를 기울이고, 정해 둔 말투로 대답합니다. Electron으로 편집기를 만들고 PC에서 돌아가는 Qwen을 연결했습니다.</p>
-<p><a href="https://2dsketcher-promotion.vercel.app/"><b>루미의 원화와 메시 비교하기</b></a> · <a href="https://github.com/kenitoa/V-Sketcher">소스 코드</a></p>
-<p id="editor"><a href="https://raw.githubusercontent.com/kenitoa/V-Sketcher/3e752c1b87b41a3ab271f5b826d2ade5233e5b9c/evidence/phase14/release-motion.png"><img width="100%" src="https://raw.githubusercontent.com/kenitoa/V-Sketcher/3e752c1b87b41a3ab271f5b826d2ade5233e5b9c/evidence/phase14/release-motion-compact.png" alt="2DSketcher 편집기에서 예제 캐릭터의 눈과 입 움직임을 조정하는 화면" loading="lazy"></a></p>
-
-<details>
-<summary><strong>고개를 기울여도 어깨는 그대로 두기</strong></summary>
-
-<p>그림을 삼각형으로 쪼개고, 아래로 갈수록 회전을 적게 적용했습니다. 머리가 6° 기울 때 가중치가 절반인 정점은 3°만 움직이고 어깨 쪽은 고정됩니다.</p>
-<p><a href="https://github.com/kenitoa/V-Sketcher/blob/3e752c1b87b41a3ab271f5b826d2ade5233e5b9c/packages/motion/index.ts#L81-L110">정점 가중치</a> · <a href="https://github.com/kenitoa/V-Sketcher/blob/3e752c1b87b41a3ab271f5b826d2ade5233e5b9c/packages/motion/geometry.ts#L38-L61">회전 계산</a> · <a href="https://github.com/kenitoa/V-Sketcher/blob/3e752c1b87b41a3ab271f5b826d2ade5233e5b9c/tests/motion.test.ts#L97-L129">몸통 고정 테스트</a></p>
-</details>
-
-<details>
-<summary><strong>대화가 길어지면 어떤 내용을 남길까요?</strong></summary>
-
-<p>답변에 쓸 320토큰을 먼저 비워 둡니다. 공간이 모자라면 맥락을 잃은 답변만 남지 않도록 오래된 질문과 답변을 한 쌍씩 덜어냅니다.</p>
-<p><a href="https://github.com/kenitoa/V-Sketcher/blob/3e752c1b87b41a3ab271f5b826d2ade5233e5b9c/apps/desktop/character-chat.ts#L15-L39">대화 길이 계산</a> · <a href="https://github.com/kenitoa/V-Sketcher/blob/3e752c1b87b41a3ab271f5b826d2ade5233e5b9c/tests/character-chat.test.ts#L172-L202">요청에 담긴 메시지를 8개에서 6개, 4개로 줄이는 테스트</a></p>
-</details>
 <p class="back"><a href="#start">작품 목록</a>　<a href="#rhythm">다음 작품 · MuWorld</a></p>
 </div>
 
 <div id="rhythm">
 <a name="rhythm"></a>
-<h2>MuWorld</h2>
-<p><kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> 네 키로 연주하는 Windows 리듬 게임입니다. 화면이 멈춘 사이에 누른 키도 원래 시각으로 판정할 수 있도록 입력을 별도 스레드에서 기록합니다.</p>
-<p><a href="https://github.com/kenitoa/MuWorld">MuWorld · WPF</a> · <a href="https://github.com/kenitoa/MuWorld/blob/99e535574052497ac06e3f084be3cbf96b5810d6/native/MuWorld.Native/Core/RhythmEngine.cs#L177-L204">C# 판정 엔진</a> · <a href="https://github.com/kenitoa/MuWorld/blob/99e535574052497ac06e3f084be3cbf96b5810d6/native/MuWorld.Native/Views/GameSession.cs#L59-L75">WASAPI와 입력 시각 동기화</a></p>
-<p id="song"><a href="https://github.com/kenitoa/MuWorld/tree/version-2"><img width="100%" src="https://raw.githubusercontent.com/kenitoa/MuWorld/b5e6999e4d2738fcf4a6eb0f36e703b9e1215d4d/media/image.png" alt="MuWorld 버전 2의 곡 선택 화면" loading="lazy"></a><br><sub>MuWorld 버전 2 · 곡 선택 화면</sub></p>
-<p><strong>판정 맞히기</strong>　1초부터 2초까지 누르는 긴 노트입니다. 정확히 1초에 누르고 1.999999초에 뗐습니다. 어떤 판정이 나올까요?</p>
+<h2><samp>03</samp>　MuWorld</h2>
+<p><strong>화면이 멈춰도 실제 입력 시각으로 판정하는 리듬 게임</strong><br><samp>C# · WPF · WASAPI</samp></p>
+<p><a href="https://github.com/kenitoa/MuWorld/blob/99e535574052497ac06e3f084be3cbf96b5810d6/native/MuWorld.Native.Tests/Program.cs#L108-L120"><b>30·60·120·240 FPS 판정 비교</b></a> · <a href="https://github.com/kenitoa/MuWorld/blob/99e535574052497ac06e3f084be3cbf96b5810d6/native/MuWorld.Native/Core/RhythmEngine.cs#L177-L204">판정 엔진</a> · <a href="https://github.com/kenitoa/MuWorld">소스 코드</a></p>
+<p id="playback"><a href="https://github.com/kenitoa/MuWorld/tree/version-2"><img width="100%" src="https://raw.githubusercontent.com/kenitoa/MuWorld/b5e6999e4d2738fcf4a6eb0f36e703b9e1215d4d/media/image.png" alt="MuWorld 버전 2의 곡 선택 화면" loading="lazy"></a><br><sub>곡 선택 화면 · 버전 2</sub></p>
+<p><strong>판정 퀴즈</strong>　종료 <kbd>2.000000초</kbd> · 키를 뗀 시각 <kbd>1.999999초</kbd></p>
 
 <details>
-<summary><kbd>1</kbd> 시작과 유지 모두 PERFECT</summary>
+<summary><kbd>1</kbd> 유지 PERFECT</summary>
 
-<p>시작은 맞았습니다. 하지만 키를 1마이크로초 일찍 뗐기 때문에 유지 판정은 달라집니다.</p>
+<p>종료보다 1µs 빠릅니다.</p>
 </details>
 
 <details>
-<summary><kbd>2</kbd> 시작은 PERFECT, 유지는 MISS</summary>
+<summary><kbd>2</kbd> 유지 MISS</summary>
 
-<p><strong>정답입니다.</strong> 시작과 유지를 따로 판정합니다. 종료 시각인 2초까지 눌러야 유지도 PERFECT입니다. 시각은 엔진 테스트에 넣은 값입니다.</p>
+<p><strong>정답.</strong> 2초까지 눌러야 유지 성공.</p>
 </details>
 
 <details>
-<summary><strong>늦게 도착한 입력이 판정을 바꾸는 과정</strong></summary>
+<summary><strong>지연 입력 재판정</strong></summary>
 
-<p>2.1초까지 아무 입력도 받지 못한 뒤에 누른 기록과 뗀 기록이 차례로 도착합니다. 엔진은 실제 입력 시각순으로 기록을 다시 재생하고 달라진 판정만 돌려줍니다.</p>
 <div id="replay">
 
 ```mermaid
@@ -1686,244 +1707,230 @@ sequenceDiagram
 
 </div>
 
-<p><a href="https://github.com/kenitoa/MuWorld/blob/99e535574052497ac06e3f084be3cbf96b5810d6/native/MuWorld.Native.Tests/Program.cs#L103-L120">지연 입력과 프레임 정지 테스트</a> · <a href="https://github.com/kenitoa/MuWorld/blob/99e535574052497ac06e3f084be3cbf96b5810d6/native/MuWorld.Native.Tests/Program.cs#L295-L308">점수판 조회 시 메모리 할당 검사</a></p>
+<p><a href="https://github.com/kenitoa/MuWorld/blob/99e535574052497ac06e3f084be3cbf96b5810d6/native/MuWorld.Native/Views/GameSession.cs#L59-L75">입력 동기화</a> · <a href="https://github.com/kenitoa/MuWorld/blob/99e535574052497ac06e3f084be3cbf96b5810d6/native/MuWorld.Native.Tests/Program.cs#L103-L107">지연 테스트</a> · <a href="https://github.com/kenitoa/MuWorld/blob/99e535574052497ac06e3f084be3cbf96b5810d6/native/MuWorld.Native.Tests/Program.cs#L295-L308">메모리 할당 검사</a></p>
 </details>
 <p class="back"><a href="#start">작품 목록</a>　<a href="#automade">다음 작품 · Automade</a></p>
 </div>
 
 <div id="automade">
 <a name="automade"></a>
-<h2>Automade Website Studio</h2>
-<p>블록을 조립해 사이트를 만들고 React 소스와 Node.js 서버를 함께 내보냅니다. 미리보기에서 문의 폼을 시험해도 실제 사이트의 SQLite에는 데이터가 남지 않습니다.</p>
-<p><a href="https://github.com/kenitoa/automade-web-site">Automade 저장소</a> · <a href="https://github.com/kenitoa/automade-web-site/blob/280fc6f283de81ed62dd5295033b7c8157abbfe0/src/runtime/SiteApp.tsx">공통 렌더러</a> · <a href="https://github.com/kenitoa/automade-web-site/blob/280fc6f283de81ed62dd5295033b7c8157abbfe0/server/deploymentService.ts#L327-L358">중복 배포 방지</a> · <a href="https://github.com/kenitoa/automade-web-site/blob/280fc6f283de81ed62dd5295033b7c8157abbfe0/tests/deployment.test.ts#L148-L170">배포 요청 횟수 검증</a></p>
-<p><strong>배포 버튼을 두 번 누르면 어떻게 될까요?</strong></p>
+<h2><samp>04</samp>　Automade</h2>
+<p><strong>블록 조립으로 소스 코드와 독립 실행 서버까지 생성</strong><br><samp>React · Node.js · SQLite</samp></p>
+<p><a href="https://github.com/kenitoa/automade-web-site/blob/280fc6f283de81ed62dd5295033b7c8157abbfe0/src/runtime/SiteApp.tsx"><b>공통 렌더러</b></a> · <a href="https://github.com/kenitoa/automade-web-site">소스 코드</a></p>
 <details>
-<summary>같은 요청으로 같은 버전을 다시 배포하기</summary>
+<summary><strong>미리보기와 실제 사이트의 데이터 분리</strong></summary>
 
-<p>처음 저장한 배포 기록을 돌려줍니다. 같은 요청으로 두 번 호출해도 외부 배포 요청은 한 번만 보내는지 테스트합니다.</p>
+<p>미리보기 → 저장 생략　/　실제 문의 → SQLite 저장</p>
 </details>
-<details>
-<summary>같은 요청 키로 다른 버전을 배포하기</summary>
-
-<p>서로 다른 작업이 한 기록에 섞이지 않도록 <code>409 Conflict</code>를 반환합니다.</p>
-</details>
-<details id="pipeline" open>
-<summary><strong>배포 요청 처리 과정</strong></summary>
-
-```mermaid
-flowchart TD
-  A["배포 요청"] --> B{"이미 사용한 요청 키인가?"}
-  B -->|아니요| C["새 배포 진행"]
-  B -->|예| D{"릴리스와 작업이 같은가?"}
-  D -->|예| E["기존 기록 반환"]
-  D -->|아니요| F["409 Conflict"]
-  classDef ok fill:#c7ec9a,stroke:#387045,color:#15291e
-  classDef conflict fill:#ffc5af,stroke:#a74926,color:#43200f
-  class C,E ok
-  class F conflict
-```
-
-</details>
-<p class="back"><a href="#start">작품 목록</a>　<a href="#campus">첫 작품 · 3D Campus</a></p>
+<p class="back"><a href="#start">처음으로</a>　<a href="#sketch">첫 작품 · 2DSketcher</a></p>
 </div>
 </div>
 
 <div id="notes">
+<h2>개발자 소개</h2>
+<p><strong>김동민</strong> · <a href="https://github.com/kenitoa?tab=repositories&amp;type=public">전체 저장소</a> · <a href="https://kiseno3231.tistory.com/">개발 블로그</a> · <a href="https://kiseno3231.tistory.com/guestbook">방명록</a></p>
+<p>IMT Group (구 라인즈그룹)　2026.07.15 – 2026.10.30</p>
 <details>
-<summary><strong>다른 프로젝트와 개발 기록</strong></summary>
+<summary>다른 프로젝트와 글</summary>
 
 <ul>
-<li><a href="https://github.com/kenitoa/CozyNote">CozyNote</a>에서는 메모를 덮어써도 최근 30개 버전 중 하나로 되돌릴 수 있습니다.</li>
-<li><a href="https://github.com/kenitoa/AI-Librarian-Agent">AI Librarian Agent</a>는 예제 도서 11권을 검색하고 실행 중 이용자별 취향을 기억합니다.</li>
-<li><a href="https://github.com/kenitoa/War-Achive">War-Achive</a>에서는 지도와 연표를 따라 전쟁 기록과 원자료 출처를 찾아볼 수 있습니다.</li>
+<li><a href="https://github.com/kenitoa/CozyNote">CozyNote</a> · 메모 30개 버전 복원</li>
+<li><a href="https://github.com/kenitoa/AI-Librarian-Agent">AI Librarian Agent</a> · 도서 검색과 개인별 취향 기억</li>
+<li><a href="https://github.com/kenitoa/War-Achive">War-Achive</a> · 지도와 연표로 탐색하는 전쟁 기록</li>
 </ul>
 <p><a href="https://kiseno3231.tistory.com/849">React.memo, useMemo, useCallback을 구분하는 법</a><br><a href="https://kiseno3231.tistory.com/852">Vue에서 provide/inject와 Pinia로 상태 관리하기</a></p>
 
 </details>
-<p><strong>경력</strong>　IMT Group (구 라인즈그룹) · 2026.07.15 – 2026.10.30</p>
 </div>
 </div>
 
 <details id="source">
-<summary><strong>이 README로 확장 데모 실행하기</strong></summary>
+<summary><strong>인터랙티브 데모 소스</strong> · Canvas / WebGL 2</summary>
 
-<p>README 원문을 <code>portfolio.html</code>로 저장한 뒤 브라우저에서 여세요. 장공관의 층을 분리하고, 루미의 기울기를 바꾸고, 노트 판정과 배포 요청을 시험해 볼 수 있습니다. 표지와 프로젝트 화면은 제 공개 저장소에서 불러옵니다.</p>
+<p>축소 데모 4종 · 원화와 스크린샷은 공개 저장소에서 로드</p>
 
 ```html
 <style>
   :root {
-    --paper:#fbfaf5; --ink:#182e29; --muted:#51635d; --line:#cfdbd3;
-    --link:#096353; --accent:#a8411f; --sky:#e4eee6; --panel:#f1f4ef;
-    --dark:#162721; --lime:#c9ef94; --paper-shadow:#dce3d7; --gap:clamp(18px,3vw,42px); --fast:180ms ease-out; --radius:6px;
-    --mono:ui-monospace,Consolas,monospace;
-    color-scheme:light;
+    color-scheme:dark;
+    --base:#060916; --panel:#0d1429; --layer:#141f3b; --line:#303b5a;
+    --ink:#f4f6ff; --muted:#aebfdf; --cyan:#51edff; --purple:#c3a3ff; --pink:#ff87c3; --green:#a4fba4;
+    --tone:var(--purple); --accent:var(--cyan); --link:var(--purple);
+    --pad:clamp(16px,4vw,58px); --radius:12px; --ease:cubic-bezier(.19,.78,.23,1);
+    --fast:180ms var(--ease); --mono:ui-monospace,Consolas,monospace;
   }
   * { box-sizing:border-box }
-  body { margin:0; background:#eef0e8; color:var(--ink);
-    font:16px/1.85 system-ui,"Malgun Gothic",sans-serif; word-break:keep-all; overflow-wrap:anywhere }
-  #portfolio { width:min(1370px,100%); margin:auto; padding:var(--gap); display:grid; grid-template-rows:auto 1fr;
-    grid-template-columns:minmax(340px, .78fr) minmax(0,1.22fr); gap:var(--gap); align-items:start }
-  #start { background:var(--dark); color:var(--paper); border-radius:14px; overflow:hidden; padding:0 1.45em 1.6em }
-  #cover { display:block; margin:0 -1.45em 1.5em; border-bottom:1px solid #40564d }
-  #start a { color:var(--lime) }
-  #start a:hover { color:white }
-  #start a:focus-visible { outline-color:var(--lime) }
-  #cover:focus-visible { outline-offset:-4px }
+  [hidden],#source,#guide { display:none !important }
+  body { margin:0; color:var(--ink); background:var(--base); font:16px/1.75 system-ui,"Malgun Gothic",sans-serif;
+    word-break:keep-all; overflow-wrap:anywhere }
+  #portfolio { max-width:1390px; margin:auto; padding:0 var(--pad) 3rem }
+  :is(h1,h2,p,ul) { margin:0 }
+  p,ul { margin-top:1em }
+  ul { padding-left:1.2em }
+  a { color:var(--tone); text-underline-offset:.28em }
+  a:hover { color:white }
   img { display:block; max-width:100%; height:auto; border-radius:var(--radius) }
-  #start h1 { font-size:2rem }
-  #start sub { color:var(--lime); font-size:.6em }
-  #start p { margin-top:.55em; font-size:.95rem; line-height:1.6 }
-  #start #contact { color:#95a798 }
-  #start #contact a { padding:.5em 0 }
-  #start #picker { padding-top:1em; border-top:1px solid #40564d; color:var(--paper) }
-  #covers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; padding:6px 0 }
-  #covers a { position:relative; display:block; text-decoration:none; border-radius:var(--radius); overflow:hidden }
-  #covers img { width:100%; object-fit:cover; aspect-ratio:1.25; transition:transform var(--fast) }
-  #covers a:hover img { transform:scale(1.06) }
-  #covers a[aria-current] { outline:3px solid var(--lime); outline-offset:1px }
-  #start #menu { display:grid; gap:8px; margin-left:.55em; padding-left:1.35em; font-size:.9rem }
-  #menu a { --branch:#8ca499; --tag:#c6edaa; display:flex; position:relative; align-items:center;
-    padding:0 0 0 .8em; min-height:44px; border:1px solid #60786d; border-radius:var(--radius);
-    text-decoration:none; text-align:left; transition:background var(--fast) }
-  #menu a[href="#sketch"] { --tag:#e7ceff }
-  #menu a[href="#rhythm"] { --tag:#bddafe }
-  #menu a[href="#automade"] { --tag:#ffceab }
-  #menu a::before { position:absolute; content:""; top:calc(-50% - 10px); bottom:50%;
-    left:calc(-1.35em - 1px); width:1.35em; border:solid var(--branch); border-width:0 0 1px 1px }
-  #menu a:first-child::before { top:-10px }
-  #menu span { flex:1; color:var(--paper); padding-right:.5em }
-  #menu b { position:relative; background:var(--tag); color:var(--dark); min-width:8em; font-size:.92em;
-    margin:.34em .34em .34em 1.4em; border-radius:4px; text-align:center; padding:.3em .55em }
-  #menu b::before { content:""; position:absolute; top:50%; right:100%; width:1.25em; border-top:1px solid var(--branch) }
-  #start #menu a:hover { background:#2b473c }
-  #start #menu [aria-current] { background:#304939; border-color:var(--tag); box-shadow:inset 4px 0 var(--tag) }
-  #projects { min-width:0; background:var(--paper); border-radius:14px; padding:var(--gap); box-shadow:0 3px 0 var(--paper-shadow) }
-  #projects > div { scroll-margin-top:var(--gap) }
-  #projects > div > p:nth-of-type(2) { display:flex; flex-wrap:wrap; align-items:center; gap:.45em; margin-top:.85em }
-  #projects > div > p:nth-of-type(2) a:first-child {
-    font-weight:650; color:white; background:var(--link); padding:.4em .85em; border-radius:var(--radius); text-decoration:none }
-  #projects > div > p:nth-of-type(2) a:first-child:hover { background:var(--ink) }
-  #sketch { --link:#693681; --panel:#f3edf7; --line:#d9c9e4 }
-  #rhythm { --link:#304d91; --panel:#e9effa; --line:#c7d6f1 }
-  #automade { --link:#974623; --panel:#faefe5; --line:#ecd7c5 }
-  #notes { grid-column:1; grid-row:2; font-size:.93rem; margin-top:calc(-.5 * var(--gap)); align-self:start }
-  #projects { grid-row:1/3; grid-column:2 }
-  #views { display:flex; gap:10px }
-  #views img { width:100% }
-  #song sub { font-size:.92em }
-  .back { display:flex; flex-wrap:wrap; justify-content:space-between; border-top:1px solid var(--line); padding-top:1em }
-  .back a { min-height:40px }
-  table { margin:1em 0; font-size:.86rem; border-collapse:collapse; width:100% }
-  th,td { padding:.45em .12em; border-bottom:1px solid var(--line); text-align:center }
-  h1,h2,p,ul { margin:0 }
-  h1,h2 { letter-spacing:-.055em; line-height:1.22; text-wrap:balance }
-  h1 { font-size:clamp(2.4rem,5vw,4rem) }
-  sub { font:500 .36em var(--mono); color:var(--link); letter-spacing:-.04em; vertical-align:baseline }
-  h2 { font-size:clamp(1.55rem,3vw,2.15rem) }
-  p,ul { max-width:46em; margin-top:1em }
-  ul { padding-left:1.15em }
-  li + li { margin-top:.7em }
-  a { color:var(--link); text-underline-offset:.28em; text-decoration-thickness:1px }
-  p > a { display:inline-block }
-  a:hover,summary:hover { color:var(--accent) }
-  a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible {
-    outline:3px solid var(--accent); outline-offset:3px }
-  p:has(a) { font-size:.92rem; color:var(--muted); line-height:2 }
-  code,kbd { font:600 .92em var(--mono) }
-  kbd { padding:.15em .4em; border:1px solid var(--line); border-bottom-width:3px; border-radius:var(--radius) }
-  details { margin-top:1.1em; background:var(--panel); padding:0 1em; border-radius:var(--radius) }
-  details + details { margin-top:.5em }
+  button,input { font:inherit; accent-color:var(--tone) }
+  button { min-height:44px; min-width:44px; cursor:pointer; background:var(--layer); color:var(--ink); font-weight:650;
+    border:1px solid var(--line); border-radius:8px; padding:.55em .9em; transition:background var(--fast),border-color var(--fast),transform var(--fast) }
+  button:hover { border-color:var(--tone) }
+  button:active { transform:scale(.97) }
+  button[aria-pressed=true] { background:var(--tone); color:var(--base) }
+  :focus-visible { outline:3px solid var(--cyan); outline-offset:4px }
+  input:disabled { opacity:.45 }
+  #start { position:relative; isolation:isolate; padding:clamp(28px,3vw,49px) 0; border-bottom:1px solid var(--line) }
+  #start p,#start h1 { text-align:left }
+  #start :is(#edition,#lead,h1) { pointer-events:none }
+  #edition { margin:0; font:600 .76rem var(--mono); letter-spacing:.19em; color:var(--cyan) }
+  #start h1 { font:850 clamp(3.5rem,6.75vw,6.6rem)/.9 Arial,sans-serif; letter-spacing:-.075em; margin:.3em 0 .22em }
+  h1 span:first-child { display:block }
+  h1 span:nth-child(2) { color:var(--tone); font-weight:400; letter-spacing:0; font-size:.75em; vertical-align:.1em }
+  h1 span:last-child { color:transparent; background:linear-gradient(105deg,#edfaff,var(--cyan),var(--purple)); background-clip:text }
+  #lead { font-size:clamp(.91rem,1.23vw,1.06rem); max-width:49%; text-wrap:balance }
+  #featured { margin:.3rem 0 0; width:fit-content; font-size:.9rem; font-weight:650 }
+  #featured a { display:inline-block; line-height:44px; margin-right:.5em }
+  #field { position:absolute; inset:0 0 0 auto; width:58%; overflow:hidden; z-index:-1 }
+  #field canvas { display:block; width:100%; height:100%; touch-action:pan-y; cursor:crosshair }
+  #pulse { position:absolute; bottom:22px; right:0; background:#070c20cc; color:var(--cyan);
+    border-color:#3d768f; border-radius:99px; font-size:.83rem; padding:.5em 1.4em }
+  #pulse:hover { color:var(--base); background:var(--cyan) }
+  #menu { display:grid; grid-template-columns:repeat(4,1fr); margin:0; border-bottom:1px solid var(--line); scroll-margin-top:12px }
+  #menu a { display:flex; justify-content:center; align-items:center; gap:.14em; position:relative; padding:1.2em .25em;
+    text-decoration:none; color:var(--muted); transition:background var(--fast),color var(--fast) }
+  #menu a:nth-child(1) { --key:var(--purple) }
+  #menu a:nth-child(2) { --key:var(--cyan) }
+  #menu a:nth-child(3) { --key:var(--pink) }
+  #menu a:nth-child(4) { --key:var(--green) }
+  #menu a::after { content:""; position:absolute; inset:auto 0 -1px; height:3px; background:var(--key);
+    transform:scaleX(0); transition:transform 320ms var(--ease); box-shadow:0 0 16px var(--key) }
+  #menu a:is([aria-current],:hover) { background:linear-gradient(transparent,color-mix(in srgb,var(--key) 12%,transparent)); color:var(--ink) }
+  #menu a:is([aria-current],:hover)::after { transform:scaleX(1) }
+  #menu samp,h2 samp { color:var(--key,var(--tone)); font:600 .8rem var(--mono) }
+  #signal { display:grid; grid-template-columns:1fr minmax(20px,.8fr) 1.15fr minmax(20px,.8fr) 1fr;
+    gap:1rem; margin:1.75rem auto; align-items:center; max-width:990px }
+  #signal div { text-align:center; font-weight:700; line-height:1.3 }
+  #signal small { display:block; color:var(--muted); font:.7rem var(--mono); letter-spacing:.2em; margin-bottom:.7em }
+  #signal div:last-child { color:var(--tone) }
+  #signal i { display:block; position:relative; height:2px; background:linear-gradient(90deg,var(--line),var(--tone)) }
+  #signal i::after { content:""; position:absolute; right:0; width:7px; height:7px; top:-3px;
+    border:solid var(--tone); border-width:2px 2px 0 0; transform:rotate(45deg) }
+  #signal i b { width:9px; height:9px; position:absolute; top:-4px; left:0; border-radius:50%; background:white;
+    box-shadow:0 0 8px 3px var(--tone),0 0 22px 6px var(--tone); opacity:0 }
+  #projects>div { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr); gap:1.4em;
+    align-items:start; padding:clamp(15px,2.2vw,30px); background:linear-gradient(125deg,color-mix(in srgb,var(--tone) 8%,var(--panel)),var(--panel) 55%);
+    border:1px solid var(--line); border-radius:20px; scroll-margin-top:1em }
+  #projects>div>a[name] { display:none }
+  .description { grid-column:2; grid-row:1; min-width:0 }
+  .demo { grid-column:1; grid-row:1; align-self:center; min-width:0 }
+  .extra { grid-column:1/-1; width:100%; min-width:0 }
+  h2 { font-size:clamp(1.55rem,2.9vw,2.75rem); line-height:1.14; letter-spacing:-.045em }
+  h2 samp { vertical-align:middle }
+  .description strong { font-size:1.12em; line-height:1.55; text-wrap:balance }
+  .description samp { display:inline-block; margin-top:.4rem; color:var(--tone); font:600 .84rem/1.6 var(--mono) }
+  .description p:nth-of-type(2) { font-size:.91rem; line-height:2 }
+  .description p:nth-of-type(2) a { display:inline-block }
+  .description p:nth-of-type(2) a:first-child { border-radius:8px; padding:.6em 1em; text-decoration:none;
+    background:var(--tone); color:var(--base); font-weight:700; margin:.3em 0 }
+  #views,#editor p:first-child { display:flex; gap:1rem; align-items:center; justify-content:center; margin:0 }
+  #views a { width:50% }
+  #editor p:first-child a { width:min(46%,330px) }
+  #editor img,#views img { width:100% }
+  #editor sub,#playback sub { color:var(--muted) }
+  #playback img { max-width:780px; margin:auto }
+  .back { display:flex; justify-content:space-between; flex-wrap:wrap; border-top:1px solid var(--line); gap:1em; padding-top:1em }
+  .back a { text-decoration:none; padding:.45em 0 }
+  details { border-top:1px solid var(--line); padding:0 .3em }
   details[open] { padding-bottom:1em }
-  summary { cursor:pointer; padding:.74em 0; font-size:.95rem }
-  summary::marker { color:var(--link) }
-  details p:first-of-type { margin-top:.25em }
-  #source { display:none }
-  #model { margin-top:1.5em; border:1px solid var(--line); border-radius:var(--radius) }
-  #scene { position:relative; background-color:var(--sky);
-    background-image:linear-gradient(#3769470a 1px,transparent 1px),linear-gradient(90deg,#3769470a 1px,transparent 1px);
-    background-size:24px 24px; border-radius:var(--radius) var(--radius) 0 0; overflow:hidden }
-  #scene::before { position:absolute; content:""; inset:0; pointer-events:none;
-    background:radial-gradient(ellipse at 50% 58%,#47594536,transparent 54%) }
-  #scene small { position:absolute; left:16px; top:12px; color:#38594d; font:600 12px var(--mono); letter-spacing:.04em }
-  #scene canvas { display:block; position:relative; width:100%; height:auto; aspect-ratio:1.72; touch-action:pan-y; cursor:grab }
+  summary { cursor:pointer; padding:.9em 0; font-weight:550 }
+  summary:hover,summary::marker { color:var(--tone) }
+  details p { max-width:60em; color:var(--muted) }
+  details p:first-of-type { margin-top:.25rem }
+  #notes { margin-top:2rem; color:var(--muted) }
+  #notes h2 { font-size:1.3rem; color:var(--ink) }
+  #notes details { margin-top:1em }
+  table { width:min(100%,550px); text-align:center; margin-top:.7em; border-collapse:collapse; font-size:.85rem }
+  td,th { padding:.4em .2em; border-bottom:1px solid var(--line) }
+  kbd { padding:.15em .42em; font:700 .9em var(--mono); border:1px solid #495675; border-bottom-width:3px; border-radius:5px }
+  .tools { display:flex; gap:.5em; align-items:center; flex-wrap:wrap; font-size:.87rem; padding:1em 0 0 }
+  label { display:flex; align-items:center; gap:.75em; font-size:.92rem; flex:1; min-width:135px }
+  input[type=range] { width:100%; min-width:60px; flex:1; height:44px; margin:0; cursor:pointer }
+  output { display:block; font-weight:650; color:var(--tone); font-variant-numeric:tabular-nums }
+  #scene,#weights,#judge,#builder { background:radial-gradient(ellipse at top,color-mix(in srgb,var(--tone) 13%,var(--base)),var(--base) 75%);
+    padding:1em; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden }
+  #scene { position:relative; background-color:#091528 }
+  #scene small { display:block; font:600 .8rem var(--mono); letter-spacing:.14em; color:var(--cyan) }
+  #scene canvas,#weights canvas { display:block; width:100%; height:auto; touch-action:pan-y; cursor:ew-resize }
+  #scene canvas { aspect-ratio:1.95; cursor:grab }
   #scene canvas:active { cursor:grabbing }
-  #scene canvas:focus-visible { outline-offset:-4px }
-  #hint { margin:0; text-align:center; padding:0 .5em .7em; color:#40584e; font-size:.82rem }
-  .tools { display:flex; flex-wrap:wrap; align-items:center; gap:.55em; padding:.8em; font-size:.88rem }
-  button { min-height:44px; min-width:44px; padding:.5em .9em; font:inherit; font-weight:600; cursor:pointer;
-    border-radius:var(--radius); background:var(--paper); color:var(--ink); border:1px solid #93aaa1;
-    transition:background-color var(--fast),color var(--fast) }
-  button:hover { border-color:var(--link); color:var(--link) }
-  button[aria-pressed="true"] { background:var(--link); color:white; border-color:var(--link) }
-  label { display:flex; gap:.7em; align-items:center; flex:1; white-space:nowrap; min-width:150px }
-  input[type="range"] { accent-color:var(--link); margin:0; flex:1; min-width:60px; width:6em; height:44px; cursor:pointer }
-  #plot { position:relative; height:200px; margin:1em 0; background-color:var(--sky);
-    background-image:linear-gradient(#37694712 1px,transparent 1px),linear-gradient(90deg,#37694712 1px,transparent 1px); border-radius:var(--radius) }
-  #plot button { position:absolute; transform:translate(-50%,-50%); min-width:0; padding:.45em; font-size:.82rem; white-space:nowrap; width:max-content }
-  #plot button::before { content:""; position:absolute; left:50%; top:-10px; width:8px; height:8px;
-    background:var(--accent); transform:translateX(-50%); border-radius:50% }
+  #hint { margin:0; font-size:.83rem; text-align:center; color:var(--muted) }
+  #weights canvas { aspect-ratio:2.4 }
+  #weights div { display:flex; justify-content:space-around; font-weight:600; color:var(--muted); font-size:.9rem }
+  #weights label { margin:.8em 0 }
+  #weights output { width:3em; text-align:right }
+  #weights button { width:100% }
+  #plot { position:relative; height:220px; margin:1em auto; background-color:var(--base);
+    background-image:linear-gradient(#56dbff14 1px,transparent 1px),linear-gradient(90deg,#56dbff14 1px,transparent 1px) }
+  #plot button { position:absolute; transform:translate(-50%,-50%); min-width:0; white-space:nowrap; font-size:.8rem; padding:.45em }
+  #plot button::before { content:""; position:absolute; left:50%; top:-10px; width:8px; height:8px; background:var(--cyan);
+    border-radius:100%; box-shadow:0 0 10px var(--cyan); transform:translateX(-50%) }
   #plot button:nth-child(2) { transform:translate(-50%,calc(-150% - 12px)) }
   #plot button:nth-child(2)::before { top:calc(100% + 4px) }
-  #scale { position:absolute; bottom:12px; left:10px; border-bottom:2px solid; font:12px/1.8 var(--mono); white-space:nowrap }
-  output { display:block; font-variant-numeric:tabular-nums; font-weight:600; line-height:1.6 }
-  #replay { margin-top:1em; padding:1em; background:var(--paper); border-radius:var(--radius) }
-  #weights { margin:1.3em 0 .4em; padding:1em; background:var(--panel); border-radius:var(--radius) }
-  #weights canvas { display:block; width:100%; aspect-ratio:2.4; touch-action:pan-y; cursor:ew-resize }
-  #weights div { display:flex; text-align:center; font-weight:600; font-size:.9rem }
-  #weights span { flex:1 }
-  #weights label { margin:1em 0 0; font-size:.92rem }
-  #weights output { min-width:3em; text-align:right }
-  #replay .tools { padding:0 0 .3em }
-  #replay label { font-size:.92rem }
-  #weights button { width:100% }
-  #replay { background:#162140; color:white; margin:1.2em 0; padding:1em }
-  #replay .tools { gap:.45em }
-  #replay button { flex:1 }
-  #replay button[aria-pressed=true] { background:#b9d0ff; color:#111e3f }
-  #replay input { accent-color:#b9d0ff }
-  #replay output { font-family:var(--mono); font-size:clamp(.9rem,1.4vw,1.12rem); color:#cae7ff; margin-top:.45em }
-  #lane { position:relative; margin:1em 0; padding:.6em 0 1.15em; background:#0b132b; border-radius:var(--radius); overflow:hidden }
-  #lane::before { content:""; display:block; height:14px; width:50%; margin:auto; border-radius:10px; background:linear-gradient(90deg,#e6b0fb,#8de5ff) }
+  #scale { position:absolute; bottom:12px; left:10px; white-space:nowrap; border-bottom:2px solid; font:12px/1.8 var(--mono) }
+  #judge button { flex:1 }
+  #judge small { color:var(--muted) }
+  #judge output { padding:.7em 0; font:600 1.03em/1.7 var(--mono) }
+  #lane { position:relative; height:80px; margin:1.2em 0; background:repeating-linear-gradient(90deg,#1d2446 0 1px,transparent 1px 5%); overflow:hidden }
+  #lane::before { content:""; position:absolute; height:14px; left:10%; width:65%; top:34px; border-radius:10px;
+    background:linear-gradient(90deg,#615fff,var(--pink)); box-shadow:0 0 20px #ff87c399 }
   #lane::after { content:""; position:absolute; top:0; bottom:0; left:75%; border-left:2px dashed white }
-  #lane span { position:absolute; top:0; bottom:0; width:4px; background:#ff9a65; transform:translateX(-2px) }
-  #request { margin:1.2em 0; padding:1em; background:var(--panel); border-radius:var(--radius) }
-  #route { display:grid; gap:.5em; margin:.5em 0 1em; padding:0; list-style:none }
-  #route li { margin:0; border-left:4px solid var(--line); padding:.35em .7em; background:var(--paper) }
-  #route [aria-current] { border-color:var(--link); font-weight:bold }
-  #route [aria-current]::before { content:"현재 결과  /  "; color:var(--link) }
-  #request .tools { padding:0 0 1em }
-  #request output { padding:.9em; background:#3c271f; color:#ffe0b5; border-radius:var(--radius); font-size:.95rem }
+  #lane span { position:absolute; top:0; bottom:0; width:4px; background:var(--cyan); box-shadow:0 0 8px var(--cyan) }
+  #blocks { display:grid; gap:8px; border-radius:8px; background:#edf6f2; color:#081420; padding:1em }
+  #blocks b { font-size:clamp(1.25em,3vw,2.5em); letter-spacing:-.05em; line-height:1.2; padding:.6em; background:#b9e5f4 }
+  #blocks span { display:grid; place-items:center; padding:.5em; background:#0e2356; color:#fff; font-weight:bold }
+  #blocks small { padding:.75em; background:#cde8a5; font:600 .83rem var(--mono) }
+  #blocks.mosaic { grid-template-columns:1.4fr 1fr }
+  #blocks.mosaic b { grid-row:span 2 }
+  #builder button { flex:auto }
   @media(max-width:900px) {
-    #portfolio { display:block; max-width:760px }
-    #projects { margin:var(--gap) 0 }
-    #notes { margin:0 }
-    #start #menu { justify-content:stretch }
+    #projects>div { display:block }
+    .demo { margin:1em auto }
+    #start h1 { font-size:clamp(3rem,8vw,5rem) }
+    #signal { gap:.62em }
   }
-  @media(max-width:600px) {
-    #portfolio { padding:10px }
-    #projects { padding:16px }
-    #start { padding:0 16px 16px }
-    #cover { margin:0 -16px 1em }
-    #start #menu { font-size:.81rem }
-    #start #contact { font-size:.85rem }
+  @media(max-width:640px) {
+    #start { padding:22px 0 12px }
+    #edition { font-size:.7rem; letter-spacing:.1em }
+    #start h1 { font-size:clamp(2.5rem,12.5vw,4.2rem) }
+    #lead { max-width:none; font-size:.9em }
+    #featured { font-size:.83rem }
+    #field { position:relative; width:100%; height:145px; margin-bottom:28px }
+    #pulse { bottom:6px; font-size:.76rem }
+    #menu { grid-template-columns:1fr 1fr }
+    #menu a { font-size:.88em; padding:.85em .22em }
+    #signal { font-size:.78rem; gap:7px; grid-template-columns:1fr 22px 1.25fr 22px 1fr; margin:1.1rem 0 }
+    #signal small { font-size:.57rem; letter-spacing:.1em }
+    #signal i::after { width:5px; height:5px; top:-2px }
+    #projects>div { padding:14px }
+    .description p,details { font-size:.91rem }
     .tools label { flex-basis:100% }
-    #scene canvas { aspect-ratio:1.28 }
-    .tools button { flex:auto }
-    #plot button { font-size:.75rem }
-    p:has(a) a { display:inline-block; margin:.25em 0 }
-    #replay button { min-width:65px; padding:.3em }
+    .tools button { flex:auto; font-size:.81rem; padding:.5em }
+    #scene canvas { aspect-ratio:1.3 }
+    #weights,#judge,#builder,#scene { padding:.65em }
+    #plot button { font-size:.72rem; padding:.2em }
+    #plot { margin-inline:-6px }
+    #signal div { overflow-wrap:anywhere }
+    #views,#editor p:first-child { gap:6px }
   }
-  @media(prefers-reduced-motion:no-preference) {
-    #projects > div:not([hidden]) { animation:appear 180ms ease-out }
-    @keyframes appear { from { transform:translateY(5px); opacity:.55 } }
+  @media(prefers-reduced-motion:reduce) {
+    *,*::after { transition:none!important }
+    button:active { transform:none }
   }
-  @media(prefers-reduced-motion:reduce) { button,#covers img { transition:none } #covers a:hover img { transform:none } }
 </style>
 <div id="studio">
   <div id="scene">
     <small>JANGGONG HALL</small>
     <canvas tabindex="0" aria-label="장공관 축소 모형" aria-describedby="hint"></canvas>
-    <p id="hint">좌우로 드래그하거나 방향키로 시점을 바꿔 보세요.</p>
+    <p id="hint">시점 조절 · 드래그 / 방향키</p>
   </div>
   <div class="tools">
     <label>층 분리 <input id="split" type="range" min="0" max="100" value="0"></label>
@@ -1939,21 +1946,32 @@ flowchart TD
     <button type="button">뗌 도착</button>
   </div>
   <div id="lane" aria-hidden="true"><span></span></div>
-  <small>점선은 종료 시각인 2초입니다. ‘뗌 도착’을 눌러 시각을 바꿔 보세요.</small>
+  <small>점선 = 2초　/　‘뗌 도착’ 선택 후 시각 조절</small>
   <label>뗀 시각 <input type="range" min="1999990" max="2000010" value="1999999" aria-label="뗀 시각, 마이크로초"></label>
   <output></output>
 </div>
-<div id="request">
-  <div class="tools">
-    <button type="button">버전 1 배포</button>
-    <button type="button">버전 2 배포</button>
-    <button type="button">초기화</button>
+<div id="field"><canvas aria-hidden="true"></canvas></div>
+<button id="pulse" type="button">신호 재생</button>
+<div id="signal">
+  <div><small>INPUT</small><strong></strong></div><i aria-hidden="true"><b></b></i>
+  <div><small>PROCESS</small><strong></strong></div><i aria-hidden="true"><b></b></i>
+  <div><small>OUTPUT</small><strong></strong></div>
+</div>
+<div id="builder">
+  <div id="blocks">
+    <b>Selected works</b>
+    <span>01　Motion　/　02　Space</span>
+    <small>CONTACT　 /　 STUDIO</small>
   </div>
-  <output>같은 요청 키로 두 번 눌러 보세요. 실제 배포는 일어나지 않습니다.</output>
+  <div class="tools">
+    <button type="button" aria-pressed="true">작품 목록</button>
+    <button type="button" aria-pressed="false">두 단으로</button>
+    <button type="button" aria-pressed="false">제목을 아래로</button>
+  </div>
 </div>
 <div id="weights">
   <canvas role="img" aria-label="왼쪽 격자는 통째로 회전하고 오른쪽 격자는 아래 두 줄이 고정됩니다."></canvas>
-  <div><span>전체 회전</span><span>아래쪽 고정</span></div>
+  <div><span>전체 회전</span><span>몸통 고정</span></div>
   <label>기울기 <input type="range" min="-6" max="6" value="6" step="0.5"><output></output></label>
   <button type="button" aria-pressed="false">삼각망 표시</button>
 </div>
@@ -1964,7 +1982,7 @@ function block(id) {
   const source = byId(id).textContent;
   return source.slice(source.indexOf('\n',source.indexOf('```')) + 1,source.lastIndexOf('```')).trim();
 }
-document.title = '김동민 · kenitoa';
+document.title = 'INPUT → RESPONSE · Interactive Portfolio';
 byId('portfolio').setAttribute('role', 'main');
 
 // The GitHub GeoJSON also supplies the local east/north plot.
@@ -1980,7 +1998,7 @@ function mountMap() {
   byId('locations').replaceChildren(plot, info);
   function focusPoint(i) {
     for (let j = 0; j < points.length; ++j) plot.children[j].setAttribute('aria-pressed', i === j);
-    info.textContent = i === 0 ? '장공관에서 다른 지점까지의 직선거리를 확인해 보세요.' :
+    info.textContent = i === 0 ? '건물 선택 → 장공관과의 직선거리' :
       points[i].properties.name + ' · 장공관에서 직선으로 약 ' + Math.round(Math.hypot(...positions[i])) + 'm';
   }
   for (const [i, point] of points.entries()) {
@@ -2108,14 +2126,14 @@ float visibility(){
   return lit / 9.;
 }
 vec3 surface(){
-  vec3 stone = vec3(.98,.925,.81);
-  vec3 bronze = vec3(.86,.39,.17);
-  vec3 roof = vec3(.28,.43,.43);
-  vec3 glass = mix(vec3(.12,.24,.29),vec3(.35,.58,.65),fract(pos.z*.1));
+  vec3 stone = vec3(.70,.82,1.);
+  vec3 bronze = vec3(.36,.97,1.);
+  vec3 roof = vec3(.31,.33,.69);
+  vec3 glass = mix(vec3(.05,.11,.30),vec3(.16,.75,1.),fract(pos.z*.1));
   if(part == 0){
     vec2 seam = smoothstep(vec2(.45),vec2(.5),abs(fract(pos.xy/6.)-.5));
     float grout = max(seam.x,seam.y);
-    return vec3(.80,.81,.73) - grout*.06;
+    return vec3(.11,.22,.43) + grout*.15;
   }
   if(part == 6 || part == 10 || part == 11) return roof;
   if(part == 12 || part == 13 || part == 14) return bronze;
@@ -2128,7 +2146,7 @@ vec3 surface(){
       float panel = abs(fract(col/6.5)-.5);
       if(panel < .345) return panel < .025 || row > 7.4 ? roof : glass;
     }
-    if(part == 8 || part == 9) return vec3(.85,.72,.57);
+    if(part == 8 || part == 9) return vec3(.48,.52,.87);
   }
   return stone;
 }
@@ -2138,7 +2156,7 @@ void main(){
   if(wire){
     vec3 edges = smoothstep(vec3(0.),fwidth(bary)*1.1,bary);
     float interior = min(edges.x,min(edges.y,edges.z));
-    color = mix(vec3(.025,.24,.21),mix(color,vec3(.80,.91,.86),.72),interior);
+    color = mix(vec3(.39,1.,1.),mix(color,vec3(.01,.04,.18),.82),interior);
   }
   pixel = vec4(color,1.);
 }`;
@@ -2295,7 +2313,7 @@ function mountViewer() {
   });
   canvas.addEventListener('webglcontextrestored', () => {
     draw = renderer(gl,vertices);
-    byId('hint').textContent = '좌우로 드래그하거나 방향키로 시점을 바꿔 보세요.';
+    byId('hint').textContent = '시점 조절 · 드래그 / 방향키';
     invalidate();
   });
   invalidate();
@@ -2412,88 +2430,230 @@ function mountWeights() {
   }).observe(canvas);
 }
 
-function mountRequests() {
-  const panel = byId('request');
-  byId('automade').querySelector('details').before(panel);
-  const output = panel.querySelector('output');
-  const start = output.value;
-  const flow = byId('pipeline');
-  const route = document.createElement('ol');
-  route.id = 'route';
-  for (const label of ['처음 쓴 키 · 새 배포 기록','같은 키와 같은 버전 · 기존 기록 반환','같은 키에 다른 버전 · 409 Conflict']) {
-    const item = document.createElement('li');
-    item.textContent = label;
-    route.append(item);
+// Draw a perspective projection of a torus knot. Only a short pulse or user input schedules frames.
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const routeInfo = {
+  sketch: { input:'그림 한 장', process:'메시 변형', tone:'purple' },
+  campus: { input:'시점과 층', process:'3D 렌더링', tone:'cyan' },
+  rhythm: { input:'키 입력', process:'입력 시각 비교', tone:'pink' },
+  automade: { input:'블록 선택', process:'화면 구성', tone:'green' }
+};
+function mountField() {
+  const field = byId('field'), canvas = field.querySelector('canvas');
+  const brush = canvas.getContext('2d');
+  if (!brush) { field.remove(); byId('pulse').remove(); return () => {}; }
+  const tau = 2*Math.PI, samples = 228;
+  const wave = new Float32Array(4*(samples+1));
+  for (let i=0; i<=samples; i++) {
+    const t = tau*i/samples;
+    wave.set([Math.sin(2*t),Math.cos(2*t),Math.sin(3*t),Math.cos(3*t)],4*i);
   }
-  flow.replaceChildren(flow.querySelector('summary'),route);
-  let published = 0;
-  const buttons = panel.querySelectorAll('button');
-  buttons.forEach((button,i) => button.onclick = () => {
-    const outcome = i === 2 ? -1 : !published ? 0 : published === i+1 ? 1 : 2;
-    [...route.children].forEach((item,k) => {
-      if (k === outcome) item.setAttribute('aria-current','step');
-      else item.removeAttribute('aria-current');
-    });
-    if (i === 2) {
-      published = 0;
-      output.value = start;
-    } else if (!published) {
-      published = i + 1;
-      output.value = '버전 ' + published + '의 배포를 기록했습니다. 모의 요청 1회';
-    } else {
-      output.value = (published === i + 1 ? '기존 배포 기록을 반환했습니다.' :
-        '409 Conflict · 같은 키에 다른 버전을 지정했습니다.') + ' 모의 요청 1회';
+  let spin=0, pitch=.58, twist=-.1, start=0, frame=0, gradient;
+  function paint(now) {
+    frame = 0;
+    const p = still.matches || !start ? 1 : Math.min(1,(now-start)/2000);
+    const swell = Math.sin(Math.PI*p);
+    const theta = twist + spin + 1.65*swell;
+    const sin = Math.sin(theta), cos = Math.cos(theta);
+    const tilt = pitch + .32*swell, up = Math.cos(tilt), down = Math.sin(tilt);
+    const {width:w,height:h} = canvas;
+    const radius = Math.min(.46*h,.29*w);
+    brush.clearRect(0,0,w,h);
+    brush.globalCompositeOperation='lighter';
+    brush.strokeStyle = gradient;
+    for(let j=0;j<46;j++) {
+      const a = j*tau/46 + swell, m = Math.sin(a), n = Math.cos(a);
+      const r = .59 + .104*m;
+      const phase = a*.14 + .45*swell;
+      const u = Math.cos(phase), v = Math.sin(phase);
+      brush.beginPath();
+      for(let i=0;i<=samples;i++) {
+        const k = i*4;
+        const waveZ = wave[k+2]*u + wave[k+3]*v;
+        const ring = r + (.235+.06*swell)*(wave[k+3]*u-wave[k+2]*v);
+        const x = ring*(wave[k+1]*cos-wave[k]*sin);
+        const y = ring*(wave[k]*cos+wave[k+1]*sin);
+        const z = .38*waveZ+.125*n;
+        const scale = radius / (1-.32*(y*down+z*up));
+        const px = .5*w+1.56*x*scale, py=.49*h+(y*up-z*down)*scale;
+        if (i===0) brush.moveTo(px,py); else brush.lineTo(px,py);
+      }
+      const beam = Math.max(0,1-Math.abs(p*52-j-3)/4);
+      brush.globalAlpha = Math.min(.96,.18 + .19*(.5+.5*n)+.62*beam);
+      brush.lineWidth = Math.max(.85,w/940)*(1+beam*1.8);
+      brush.stroke();
     }
-  });
+    brush.globalAlpha=1;
+    if(p<1 && !document.hidden) frame=requestAnimationFrame(paint);
+  }
+  function request() { if(!frame) frame=requestAnimationFrame(paint); }
+  function play() {
+    const style = getComputedStyle(document.documentElement);
+    gradient = brush.createLinearGradient(0,0,canvas.width,.22*canvas.height);
+    gradient.addColorStop(0,style.getPropertyValue('--purple'));
+    gradient.addColorStop(.36,'#2d48ff');
+    gradient.addColorStop(.62,style.getPropertyValue('--tone'));
+    gradient.addColorStop(1,'#11e5ff');
+    spin += .34;
+    start = performance.now();
+    request();
+  }
+  new ResizeObserver(() => {
+    const ratio = Math.min(devicePixelRatio,1.7);
+    canvas.width = Math.round(field.clientWidth*ratio);
+    canvas.height = Math.round(field.clientHeight*ratio);
+    play();
+  }).observe(field);
+  canvas.onpointermove = e => {
+    if (still.matches) return;
+    const box = canvas.getBoundingClientRect();
+    pitch = (e.clientY-box.top)/box.height*1.6-.2;
+    twist = (e.clientX-box.left)/box.width*2.6-1.3;
+    request();
+  };
+  canvas.onpointerdown = play;
+  still.addEventListener('change',request);
+  return play;
 }
 
-// Both the image strip and the text links remain ordinary fragment links on GitHub.
-function mountGallery() {
-  const menu = byId('menu');
-  const panels = Array.from(byId('projects').children);
-  const links = document.querySelectorAll('#menu a, #covers a');
-  for (const node of [...menu.childNodes]) if (node.nodeType === Node.TEXT_NODE) node.remove();
-  // Present the same four branches as keyboard-accessible controls in the browser.
+function mountBuilder() {
+  const preview = byId('blocks'), buttons = byId('builder').querySelectorAll('button');
+  const projects = preview.querySelector('span');
+  const title = preview.querySelector('b');
+  buttons[0].onclick = () => {
+    projects.hidden = !projects.hidden;
+    buttons[0].setAttribute('aria-pressed',!projects.hidden);
+  };
+  buttons[1].onclick = () => {
+    const mosaic = preview.classList.toggle('mosaic');
+    buttons[1].setAttribute('aria-pressed',mosaic);
+  };
+  buttons[2].onclick = () => {
+    const reversed = title === preview.firstElementChild;
+    if(reversed) preview.append(title); else preview.prepend(title);
+    buttons[2].setAttribute('aria-pressed',reversed);
+  };
+}
+
+function mountExhibit() {
+  const signals = byId('signal'), tabs = byId('menu');
   byId('paths').remove();
-  byId('picker').querySelector('strong').textContent = '어떤 작업을 살펴볼까요?';
-  for (const link of menu.querySelectorAll('a')) {
-    const action = document.createElement('span');
-    action.textContent = link.dataset.action;
-    link.prepend(action);
+  tabs.after(signals);
+  byId('start').append(byId('field'),byId('pulse'));
+  for (const node of [...tabs.childNodes]) if(node.nodeType===Node.TEXT_NODE) node.remove();
+  tabs.setAttribute('role','navigation');
+  tabs.setAttribute('aria-label','작품');
+  const links = [...tabs.querySelectorAll('a')];
+  const panels = [...byId('projects').children];
+  const play = mountField();
+  const stageById = {sketch:'weights',campus:'model',rhythm:'replay',automade:'builder'};
+  for (const panel of panels) {
+    const heading = panel.querySelector('h2');
+    const intro = heading.nextElementSibling, links = intro.nextElementSibling;
+    const description = document.createElement('div');
+    description.className = 'description';
+    description.append(heading,intro,links);
+    const demo = byId(stageById[panel.id]);
+    demo.classList.add('demo');
+    const extra = document.createElement('div');
+    extra.className = 'extra';
+    demo.remove();
+    while(panel.children.length>1) extra.append(panel.children[1]);
+    panel.append(description,demo,extra);
   }
-  menu.setAttribute('role','navigation');
-  menu.setAttribute('aria-label','작품 선택');
-  function select(hash,initial=false) {
-    const home = hash === '#start' || !hash;
-    let active = panels.find(p => '#'+p.id === hash);
-    if (!active) active = home && !initial ? panels.find(p => !p.hidden) : panels[0];
-    panels.forEach(panel => panel.hidden = panel !== active);
-    links.forEach(link => {
+  const nodes = [...signals.querySelectorAll('strong')];
+  const wires = [...signals.querySelectorAll('i b')];
+  const output = signals.lastElementChild;
+  function showResponse(panel) {
+    if (panel.id==='sketch') nodes[2].textContent='기울기 '+byId('weights').querySelector('input').value+'°';
+    if (panel.id==='campus' && !byId('wire')) nodes[2].textContent='조감도';
+    if (panel.id==='campus' && byId('wire')) nodes[2].textContent=byId('wire').getAttribute('aria-pressed')==='true' ? '삼각망' :
+      byId('split').valueAsNumber ? '층 분리 '+byId('split').value+'%' : '건물 외관';
+    if (panel.id==='rhythm') nodes[2].textContent=byId('judge').querySelector('output').value.split('·').at(-1).trim();
+    if (panel.id==='automade') nodes[2].textContent=byId('blocks').classList.contains('mosaic') ? '두 단 구성' : '한 단 구성';
+  }
+  let last = -1000;
+  function trace() {
+    if (still.matches) return;
+    for (const [i,dot] of wires.entries()) {
+      dot.getAnimations().forEach(a=>a.cancel());
+      dot.animate([{left:'0%',opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.86},{left:'96%',opacity:0}],
+        {duration:480,delay:i*460,easing:'ease-in-out'});
+    }
+    output.getAnimations().forEach(a=>a.cancel());
+    output.animate([{transform:'scale(1)'},{transform:'scale(1.1)',textShadow:'0 0 16px var(--tone)'},{transform:'scale(1)'}],
+      {duration:390,delay:850});
+  }
+  function select(id,scroll) {
+    const active = panels.find(panel=>panel.id===id) || panels[0];
+    const sequence = routeInfo[active.id];
+    document.title = active.querySelector('h2').textContent.trim() + ' · GRAPHICS × GAMES';
+    document.documentElement.style.setProperty('--tone','var(--'+sequence.tone+')');
+    nodes[0].textContent = sequence.input;
+    nodes[1].textContent = sequence.process;
+    showResponse(active);
+    for(const link of links) {
       if (link.hash === '#'+active.id) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
-    });
-    if (home) {
-      if (!initial) { byId('cover').focus({preventScroll:true}); scrollTo(0,0); }
-    } else {
-      active.tabIndex = -1;
-      active.focus({preventScroll:true});
-      if (matchMedia('(max-width:900px)').matches) active.scrollIntoView({block:'start'});
-      else scrollTo(0,0);
     }
+    panels.forEach(panel=>panel.hidden=panel!==active);
+    if(!still.matches) {
+      active.getAnimations().forEach(a=>a.cancel());
+      active.animate([{clipPath:'inset(0 86% 0 0)',opacity:.4},{clipPath:'inset(0)',opacity:1}],
+        {duration:420,easing:'cubic-bezier(.16,1,.3,1)'});
+    }
+    if(scroll && (tabs.getBoundingClientRect().top < 0 || innerWidth < 901 || tabs.getBoundingClientRect().top > innerHeight*.6)) {
+      tabs.scrollIntoView({block:'start'});
+    }
+    play();
+    trace();
   }
-  addEventListener('hashchange', () => select(location.hash));
-  select(location.hash,true);
+  if (byId('pulse')) byId('pulse').onclick = () => { play(); trace(); };
+  function activate(event) {
+    const demo = event.target.closest('.demo');
+    if(!demo) return;
+    showResponse(demo.parentElement);
+    if (performance.now()-last<1250) return;
+    last=performance.now();
+    trace();
+  }
+  byId('projects').addEventListener('click',activate);
+  byId('projects').addEventListener('input',activate);
+  byId('projects').addEventListener('keydown',activate);
+  const sketch = byId('weights').querySelector('canvas');
+  sketch.addEventListener('pointerdown',activate);
+  sketch.addEventListener('pointermove',event=>{ if(event.buttons) activate(event); });
+  function navigate() {
+    const id=location.hash.slice(1);
+    if (!id || id==='start') {
+      if (!id) select(panels[0].id,false);
+      scrollTo(0,0);
+      return;
+    }
+    select(id,true);
+  }
+  for (const link of [...links,...document.querySelectorAll('.back a')]) {
+    link.addEventListener('click',event=>{
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null,'',link.hash);
+      navigate();
+      if (link.closest('.back')) tabs.querySelector('[aria-current]').focus({preventScroll:true});
+    });
+  }
+  addEventListener('hashchange',navigate);
+  select(location.hash.slice(1),!!location.hash && location.hash!=='#start');
 }
 
 mountMap();
 mountReplay();
 mountWeights();
-mountRequests();
+mountBuilder();
 try { mountViewer(); }
-catch (error) {
-  byId('model').textContent = '3D 보기는 WebGL 2가 필요합니다. 아래 프로젝트 화면이나 캠퍼스 탐색 링크를 이용해 주세요.';
+catch {
+  byId('model').textContent = '3D 회전에는 WebGL 2가 필요합니다.';
 }
-mountGallery();
+mountExhibit();
 </script>
 ```
 
